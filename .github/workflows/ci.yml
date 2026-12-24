@@ -698,7 +698,7 @@ jobs:
           ${{ !cancelled()
           && github.event_name == 'pull_request'
           && github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: noda-dart-coverage
           path: dart/noda_dart/coverage/report/SummaryGithub.md
