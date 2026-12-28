@@ -118,11 +118,6 @@ export class DateTime {
     return this.TickOfDay % TimeSpanTicks.PerMillisecond;
   }
 
-  /** System.DayOfWeek: 0 (Sunday) to 6 (Saturday). 0001-01-01 was a Monday. */
-  get DayOfWeek(): number {
-    return (this.Days + 1) % 7;
-  }
-
   /** dateTime + timeSpan, or AddTicks; throws ArgumentOutOfRangeException outside [MinValue, MaxValue]. */
   AddTicks(ticks: number): DateTime {
     const total = this.TickOfDay + ticks;
@@ -140,17 +135,6 @@ export class DateTime {
 
   AddDays(days: number): DateTime {
     return this.AddTicks(days * TimeSpanTicks.PerDay);
-  }
-
-  /** DateTime.AddYears: the same month and day (the 28th for 29 February in a common year), and time of day. */
-  AddYears(years: number): DateTime {
-    const { Year, Month, Day } = this.GetDatePart();
-    const year = Year + years;
-    if (year < 1 || year > 9999) {
-      throw NewArgumentOutOfRangeException("years", years, "The added or subtracted value results in an un-representable DateTime.");
-    }
-    const day = Math.min(Day, DateTime.DaysInMonth(year, Month));
-    return new DateTime(DateToDays(year, Month, day), this.TickOfDay);
   }
 
   /** Compares two values: negative, zero or positive. */

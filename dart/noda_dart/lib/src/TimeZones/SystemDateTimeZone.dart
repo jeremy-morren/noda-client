@@ -286,15 +286,8 @@ final class SystemDateTimeZoneBclAdjustmentRule {
 
   static SystemDateTimeZoneBclAdjustmentRule FromWindowsAdjustmentRule(TimeZoneInfo zone, TimeZoneInfoAdjustmentRule rule) {
     // With .NET 4.6, adjustment rules can have their own standard offsets, allowing
-    // a much more reasonable set of time zone data. Unfortunately, this isn't directly
-    // exposed, but we can detect it by just finding the UTC offset for an arbitrary
-    // time within the rule - the start, in this case - and then take account of the
-    // possibility of that being in daylight saving time. Fortunately, we only need
-    // to do this during the setup.
-    var ruleStandardOffset = zone.GetUtcOffset(rule.DateStart);
-    if (zone.IsDaylightSavingTime(rule.DateStart)) {
-      ruleStandardOffset -= rule.DaylightDelta;
-    }
+    // a much more reasonable set of time zone data.
+    final ruleStandardOffset = zone.BaseUtcOffset + rule.BaseUtcOffsetDelta;
     final standardOffset = _ToOffset(ruleStandardOffset);
 
     // Although the rule may have its own standard offset, the start/end is still determined
