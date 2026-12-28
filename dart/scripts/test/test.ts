@@ -36,7 +36,8 @@ console.log(`Testing noda_dart on ${project} [${label}] -> ${results}`);
 mkdirSync(resolvePath(`${packageDir}/test-results`), { recursive: true });
 remove(`${packageDir}/coverage/raw`);
 // A failure still formats the coverage; the status is checked last.
-const status = run("dart", args, { cwd: packageDir, check: false });
+// --no-dds: Dart 3.14 drops coverage's VM service connections otherwise (dart-lang/sdk#65333).
+const status = run("dart", o.coverage ? ["--no-dds", ...args] : args, { cwd: packageDir, check: false });
 if (o.coverage) {
   const lcov = `coverage/${file}.lcov.info`;
   run("dart", ["run", "coverage:format_coverage", "--lcov", "--check-ignore", "--report-on=lib", "--base-directory=.",
