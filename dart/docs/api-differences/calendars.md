@@ -5,6 +5,7 @@
 | `IWeekYearRule` extension methods `WeekYearRuleExtensions.GetLocalDate(rule, weekYear, week, dayOfWeek)`, `GetWeeksInWeekYear(rule, weekYear)` | `extension WeekYearRuleExtensions on IWeekYearRule` with the same names; call as `WeekYearRuleExtensions(rule).GetLocalDate(weekYear, week, dayOfWeek)` | The interface's members of the same names hide the extension's. |
 | `WeekYearRules.ForMinDaysInFirstWeek(int)`, `ForMinDaysInFirstWeek(int, IsoDayOfWeek)` | `ForMinDaysInFirstWeek(int minDaysInFirstWeek, [IsoDayOfWeek firstDayOfWeek = IsoDayOfWeek.Monday])` | Prefix chain → optional parameter. |
 | `WeekYearRules.FromCalendarWeekRule(CalendarWeekRule, DayOfWeek)` | `FromCalendarWeekRule(int calendarWeekRule, int firstDayOfWeek)` | No such Dart types: .NET's values (0 FirstDay, 1 FirstFullWeek, 2 FirstFourDayWeek; 0 Sunday … 6 Saturday). |
+| Hebrew and Badíʿ dates format with Gregorian month names (`January`), or none past the 12th | Their own month names (`Tishri`, `Bahá`): Hebrew in the culture's language, Badíʿ transliterated. Beside its name, Ayyám-i-Há's days count from 1. Parsing is unchanged. | NodaTime's names are wrong or missing. |
 | `CalendarSystem.ForId` throws `KeyNotFoundException` | throws `ArgumentError` | Exception mapping. |
 | `CalendarSystem.Ids` (`IEnumerable<string>`) | `Iterable<String>` | |
 | `CalendarSystem.Eras` (`IList<Era>`), `EraCalculator.Eras` (`ReadOnlyCollection<Era>`) | `List<Era>` (unmodifiable) | |

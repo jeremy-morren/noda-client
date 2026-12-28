@@ -16,7 +16,7 @@ internal static class DataCommand
             {
                 case "enums": ReflectionExports.Enums(output); break;
                 case "constants": ReflectionExports.Constants(output); break;
-                case "calendars": CalendarDataExports.Run(output); break;
+                case "calendars": CalendarDataExports.Run(output); MonthNameExports.Run(output); break;
                 case "text-messages": ReflectionExports.TextErrorMessages(output); break;
                 case "cultures": CultureExports.Run(output); break;
                 case "tzdb": TzdbExport.Run(output, tzdbSource, tzdataSource, cldrSource); break;

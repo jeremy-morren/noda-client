@@ -3,10 +3,11 @@
 // Use of this source code is governed by the Apache License 2.0,
 // as found in the LICENSE.txt file.
 
-import { CalendarSystem, InvalidPatternException, ParseResult, PatternFields, TextErrorMessages } from "../../internal.ts";
+import { CalendarSystem, FormatHelper, InvalidPatternException, IsCalendarCustomMonthNames, ParseResult, PatternFields, TextErrorMessages } from "../../internal.ts";
 import type {
   CharacterHandler,
   Era,
+  LocalDate,
   LocalDatePatternParserLocalDateParseBucket,
   NodaFormatInfo,
   ParseBucket,
@@ -51,11 +52,16 @@ export class DatePatternHelper {
     };
   }
 
-  /** Creates a character handler for the month-of-year specifier (M). */
+  /**
+   * Creates a character handler for the month-of-year specifier (M).
+   * (noda-js: `dateGetter` gives the date for calendars with their own month names; `wholeMonth` if its day isn't the value's.)
+   */
   static CreateMonthOfYearHandler<TResult, TBucket extends ParseBucket<TResult>>(
     numberGetter: (value: TResult) => number,
     textSetter: (bucket: TBucket, value: number) => void,
     numberSetter: (bucket: TBucket, value: number) => void,
+    dateGetter: ((value: TResult) => LocalDate) | null = null,
+    wholeMonth = false,
   ): CharacterHandler<TResult, TBucket> {
     return (pattern, builder) => {
       const count = pattern.GetRepeatCount(4);
@@ -81,7 +87,7 @@ export class DatePatternHelper {
           }
 
           // Hack: see below
-          builder.AddFormatAction(new MonthFormatActionHolder<TResult>(format, count, numberGetter).DummyMethod);
+          builder.AddFormatAction(new MonthFormatActionHolder<TResult>(format, count, numberGetter, dateGetter, wholeMonth).DummyMethod);
           break;
         }
         default:
@@ -91,12 +97,13 @@ export class DatePatternHelper {
     };
   }
 
-  /** Creates a character handler for the day specifier (d). */
+  /** Creates a character handler for the day specifier (d). (noda-js: `dateGetter` as in {@link CreateMonthOfYearHandler}.) */
   static CreateDayHandler<TResult, TBucket extends ParseBucket<TResult>>(
     dayOfMonthGetter: (value: TResult) => number,
     dayOfWeekGetter: (value: TResult) => number,
     dayOfMonthSetter: (bucket: TBucket, value: number) => void,
     dayOfWeekSetter: (bucket: TBucket, value: number) => void,
+    dateGetter: (value: TResult) => LocalDate,
   ): CharacterHandler<TResult, TBucket> {
     return (pattern, builder) => {
       const count = pattern.GetRepeatCount(4);
@@ -107,7 +114,8 @@ export class DatePatternHelper {
           field = PatternFields.DayOfMonth;
           // Handle real maximum value in the bucket
           builder.AddParseValueAction(count, 2, pattern.Current, 1, 99, dayOfMonthSetter);
-          builder.AddFormatLeftPad(count, dayOfMonthGetter, true, count === 2);
+          // noda-js: C# calls AddFormatLeftPad.
+          builder.AddFormatAction(new DayFormatActionHolder<TResult>(count, dayOfMonthGetter, dateGetter).DummyMethod);
           break;
         case 3:
         case 4: {
@@ -171,6 +179,8 @@ class MonthFormatActionHolder<TResult> implements SteppedPatternBuilderIPostPatt
   private readonly _count: number;
   private readonly _formatInfo: NodaFormatInfo;
   private readonly _getter: (value: TResult) => number;
+  private readonly _dateGetter: ((value: TResult) => LocalDate) | null;
+  private readonly _wholeMonth: boolean;
 
   /**
    * This function is never called. We use it to create a delegate with a target that implements
@@ -179,10 +189,12 @@ class MonthFormatActionHolder<TResult> implements SteppedPatternBuilderIPostPatt
    */
   readonly DummyMethod: SteppedPatternBuilderFormatAction<TResult>;
 
-  constructor(formatInfo: NodaFormatInfo, count: number, getter: (value: TResult) => number) {
+  constructor(formatInfo: NodaFormatInfo, count: number, getter: (value: TResult) => number, dateGetter: ((value: TResult) => LocalDate) | null, wholeMonth: boolean) {
     this._count = count;
     this._formatInfo = formatInfo;
     this._getter = getter;
+    this._dateGetter = dateGetter;
+    this._wholeMonth = wholeMonth;
     this.DummyMethod = Object.assign(
       (_value: TResult, _builder: StringBuilder): void => {
         throw NewInvalidOperationException("This method should never be called");
@@ -202,8 +214,49 @@ class MonthFormatActionHolder<TResult> implements SteppedPatternBuilderIPostPatt
           ? this._formatInfo.LongMonthGenitiveNames
           : this._formatInfo.LongMonthNames;
     const getter = this._getter;
+    const dateGetter = this._dateGetter;
     return (value, sb) => {
+      // noda-js: calendars with their own month names.
+      const date = dateGetter === null ? null : dateGetter(value);
+      const calculator = date?.Calendar.YearMonthDayCalculator;
+      if (date !== null && calculator !== undefined && IsCalendarCustomMonthNames(calculator)) {
+        sb.Append(calculator.GetMonthName(date.Year, date.Month, this._wholeMonth ? null : date.Day, this._formatInfo, this._count === 3));
+        return;
+      }
       sb.Append(textValues[getter(value)]!);
     };
+  }
+}
+
+// noda-js: new code. As MonthFormatActionHolder: beside a month's name, the day is the one that goes with the name.
+class DayFormatActionHolder<TResult> implements SteppedPatternBuilderIPostPatternParseFormatAction<TResult> {
+  readonly DummyMethod: SteppedPatternBuilderFormatAction<TResult>;
+
+  constructor(
+    private readonly _count: number,
+    private readonly _getter: (value: TResult) => number,
+    private readonly _dateGetter: (value: TResult) => LocalDate,
+  ) {
+    this.DummyMethod = Object.assign(
+      (_value: TResult, _builder: StringBuilder): void => {
+        throw NewInvalidOperationException("This method should never be called");
+      },
+      { target: this },
+    );
+  }
+
+  BuildFormatAction(finalFields: PatternFields): (value: TResult, builder: StringBuilder) => void {
+    const getter = this._getter;
+    const count = this._count;
+    const named = (finalFields & (PatternFields.MonthOfYearText | PatternFields.MonthOfYearNumeric)) === PatternFields.MonthOfYearText;
+    const selector = !named ? getter : (value: TResult): number => {
+      const date = this._dateGetter(value);
+      const calculator = date.Calendar.YearMonthDayCalculator;
+      return IsCalendarCustomMonthNames(calculator) ? calculator.GetDayOfNamedMonth(date.Year, date.Month, date.Day) : getter(value);
+    };
+    // As SteppedPatternBuilder.AddFormatLeftPad.
+    return count === 2
+      ? (value, sb) => FormatHelper.Format2DigitsNonNegative(selector(value), sb)
+      : (value, sb) => FormatHelper.LeftPadNonNegative(selector(value), count, sb);
   }
 }

@@ -121,6 +121,7 @@ function GetPatternCharacterHandlers(): ReadonlyMap<string, CharacterHandler<Loc
         (value) => value.Month,
         (bucket, value) => (bucket.Date.MonthOfYearText = value),
         (bucket, value) => (bucket.Date.MonthOfYearNumeric = value),
+        (value) => value.Date,
       ),
     ],
     [
@@ -130,6 +131,7 @@ function GetPatternCharacterHandlers(): ReadonlyMap<string, CharacterHandler<Loc
         (value) => value.DayOfWeek,
         (bucket, value) => (bucket.Date.DayOfMonth = value),
         (bucket, value) => (bucket.Date.DayOfWeek = value),
+        (value) => value.Date,
       ),
     ],
     [".", TimePatternHelper.CreatePeriodHandler<LocalDateTime, Bucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => (bucket.Time.FractionalSeconds = value))],

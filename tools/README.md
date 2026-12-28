@@ -21,7 +21,7 @@ Paths below are relative to each port's `src/` (`ts/src/noda-js/`, `dart/noda_da
 
 | Command     | Writes              | From |
 |-------------|---------------------|------|
-| `data`      | enums, `src/NodaConstants`, `src/Text/TextErrorMessages`, `src/Cultures/*` (`cultures.txt`), `src/Globalization/*`, `src/Calendars/*Data`, `src/TimeZones/TzdbBundledData` (and `testdata/tzdb/tzdata<version>.tar.gz`), `test/api/nodatime-api`, `test/golden/**` | Reflection over NodaTime; .NET `CultureInfo`; NodaTime's `TzdbCompiler`; NodaTime formatting values |
+| `data`      | enums, `src/NodaConstants`, `src/Text/TextErrorMessages`, `src/Cultures/*` (`cultures.txt`), `src/Globalization/*`, `src/Calendars/*Data`, `src/Calendars/*MonthNames`, `src/TimeZones/TzdbBundledData` (and `testdata/tzdb/tzdata<version>.tar.gz`), `test/api/nodatime-api`, `test/golden/**` | Reflection over NodaTime; .NET `CultureInfo`; NodaTime's `TzdbCompiler`; NodaTime formatting values |
 | `cldr`      | `src/Bcl/CldrWindowsZones` | CLDR `windowsZones.xml`, parsed by NodaTime's `CldrWindowsZonesParser` |
 | `scenarios` | `test/scenarios/**` | Every NUnit test case in `NodaTime.Test` and `NodaTime.TzdbCompiler.Test` |
 | `system-zones` | `testdata/system-zones.json` (not committed) | NodaTime's `BclDateTimeZoneSource` on this machine, for both ports' Windows comparison tests (`ts/scripts/test/export-system-zones.ts`) |

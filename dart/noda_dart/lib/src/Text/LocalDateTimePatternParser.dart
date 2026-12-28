@@ -45,9 +45,9 @@ final class LocalDateTimePatternParser implements IPatternParser<LocalDateTime> 
     'u': SteppedPatternBuilder.HandlePaddedField<LocalDateTime, LocalDateTimePatternParserLocalDateTimeParseBucket>
         (4, PatternFields.Year, -9998, 9999, (value) => value.Year, (bucket, value) => bucket.Date.Year = value),
     'M': DatePatternHelper.CreateMonthOfYearHandler<LocalDateTime, LocalDateTimePatternParserLocalDateTimeParseBucket>
-        ((value) => value.Month, (bucket, value) => bucket.Date.MonthOfYearText = value, (bucket, value) => bucket.Date.MonthOfYearNumeric = value),
+        ((value) => value.Month, (bucket, value) => bucket.Date.MonthOfYearText = value, (bucket, value) => bucket.Date.MonthOfYearNumeric = value, (value) => value.Date),
     'd': DatePatternHelper.CreateDayHandler<LocalDateTime, LocalDateTimePatternParserLocalDateTimeParseBucket>
-        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.Date.DayOfMonth = value, (bucket, value) => bucket.Date.DayOfWeek = value),
+        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.Date.DayOfMonth = value, (bucket, value) => bucket.Date.DayOfWeek = value, (value) => value.Date),
     '.': TimePatternHelper.CreatePeriodHandler<LocalDateTime, LocalDateTimePatternParserLocalDateTimeParseBucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => bucket.Time.FractionalSeconds = value),
     ';': TimePatternHelper.CreateCommaDotHandler<LocalDateTime, LocalDateTimePatternParserLocalDateTimeParseBucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => bucket.Time.FractionalSeconds = value),
     ':': (pattern, builder) => builder.AddLiteral(builder.FormatInfo.TimeSeparator, ParseResult.TimeSeparatorMismatch<LocalDateTime>),

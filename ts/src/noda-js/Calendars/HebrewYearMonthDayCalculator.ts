@@ -10,7 +10,8 @@ import {
   YearMonthDay,
   YearMonthDayCalculator,
 } from "../internal.ts";
-import type { CalendarSystem } from "../internal.ts";
+import type { CalendarSystem, ICalendarCustomMonthNames, NodaFormatInfo } from "../internal.ts";
+import { HebrewMonthNames } from "./HebrewMonthNames.generated.ts";
 import { NewOverflowException } from "../internal.ts";
 
 const UnixEpochDayAtStartOfYear1 = -2092590;
@@ -22,7 +23,7 @@ const YearsPerLeapCycle = 19;
  * an adapter around {@link HebrewScripturalCalculator}.
  * @internal
  */
-export class HebrewYearMonthDayCalculator extends YearMonthDayCalculator {
+export class HebrewYearMonthDayCalculator extends YearMonthDayCalculator implements ICalendarCustomMonthNames {
   private readonly _monthNumbering: HebrewMonthNumbering;
 
   private constructor(monthNumbering: HebrewMonthNumbering) {
@@ -230,6 +231,20 @@ export class HebrewYearMonthDayCalculator extends YearMonthDayCalculator {
     }
     return CompareInt32(lhs.Day, rhs.Day);
   }
+
+  // #region ICalendarCustomMonthNames (noda-js)
+  GetMonthName(year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean): string {
+    const names = HebrewMonthNames.find((n) => n.Cultures.indexOf(formatInfo.CultureInfo.Name) >= 0) ?? HebrewMonthNames[0]!;
+    const civilMonth = this.CalendarToCivilMonth(year, month);
+    // The names are a leap year's (Adar I and II at 6 and 7), then an ordinary year's Adar.
+    const index = this.IsLeapYear(year) || civilMonth < 6 ? civilMonth - 1 : civilMonth === 6 ? 13 : civilMonth;
+    return (abbreviated ? names.ShortNames : names.LongNames)[index]!;
+  }
+
+  GetDayOfNamedMonth(_year: number, _month: number, day: number): number {
+    return day;
+  }
+  // #endregion
 }
 
 // C#: int.CompareTo(int).
