@@ -1,4 +1,5 @@
-# Weekly: NodaTime main's latest commit, IANA tzdata and CLDR, regenerated into a pull request (whose CI checks it).
+# Weekly: NodaTime main's latest commit, IANA tzdata and CLDR, regenerated into a pull request (whose CI checks it),
+# if that changes more than the pinned commit.
 name: export
 
 on:
@@ -29,6 +30,7 @@ jobs:
       - run: node "$GITHUB_WORKSPACE/tools/generate.ts"
         env:
           CI: false
+      - run: node "$GITHUB_WORKSPACE/tools/restore-unchanged-pin.ts"
       - uses: peter-evans/create-pull-request@v8
         with:
           branch: automated/export

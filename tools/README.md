@@ -12,8 +12,8 @@ node tools/generate.ts --only scenarios
 ```
 
 Building `NodaJs.Tools` fetches NodaTime at the ref in `nodatime-ref.txt` into `.nodatime/<ref>/` and
-references its projects. ICU is app-local (`IcuVersion`), so culture data is the same on every OS. Unchanged files
-aren't rewritten.
+references its projects. ICU is app-local (`IcuVersion`), so culture data is the same on every OS. Files whose
+content is unchanged aren't rewritten, even if the versions in their headers moved.
 
 Paths below are relative to each port's `src/` (`ts/src/noda-js/`, `dart/noda_dart/lib/src/`) and `test/`
 (`ts/test/`, `dart/noda_dart/test/`):

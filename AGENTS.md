@@ -11,7 +11,8 @@ Two **line-for-line ports of [NodaTime](https://github.com/nodatime/nodatime)**,
 | `testdata/` | Test data both ports read: binary fixtures (the tzdata release the bundled NZD comes from), and the uncommitted `system-zones.json` export | — |
 
 NodaTime is pinned in `tools/nodatime-ref.txt` (a main commit by default, so new tests are
-included; a tag works too). Generated files name its HEAD commit. The weekly `export` workflow moves it to main.
+included; a tag works too). Generated files name the commit that last changed their
+content. The weekly `export` workflow moves the pin to main if that changes any generated file.
 
 ## Principles
 
