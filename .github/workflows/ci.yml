@@ -270,10 +270,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, zones: true }
-          - { os: windows-latest, zones: true }
+          - { os: ubuntu-latest, zones: true, coverage: true }
+          - { os: windows-latest, zones: true, coverage: true }
+          # No coverage: Dart 3.14's VM service, which it needs, doesn't start on Windows ARM64.
           - { os: windows-11-arm }
-          - { os: macos-latest, zones: true }
+          - { os: macos-latest, zones: true, coverage: true }
     defaults:
       run:
         shell: bash
@@ -296,7 +297,7 @@ jobs:
       - run: npm ci --prefix "$GITHUB_WORKSPACE"
       - run: dart pub get
       - name: Test
-        run: node "$GITHUB_WORKSPACE/dart/scripts/test/test.ts" --platform vm --coverage
+        run: node "$GITHUB_WORKSPACE/dart/scripts/test/test.ts" --platform vm ${{ matrix.coverage && '--coverage' || '' }}
       - name: System time zones
         if: ${{ !cancelled() && matrix.zones }}
         run: node "$GITHUB_WORKSPACE/dart/scripts/test/test-time-zones.ts"
@@ -309,7 +310,7 @@ jobs:
           retention-days: 7
           overwrite: true
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.coverage }}
         with:
           name: dart-coverage-vm-${{ runner.os }}-${{ runner.arch }}
           path: dart/noda_dart/coverage/*.lcov.info
