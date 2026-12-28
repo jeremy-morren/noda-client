@@ -1,4 +1,5 @@
-// Equals never throws and is false for other types; CompareTo is positive for null and throws for other types.
+// Equals never throws and is false for other types; CompareTo (so LessThan, ...) is positive for null and throws for other
+// types.
 
 import { describe, expect, it } from "vitest";
 import {
@@ -126,6 +127,14 @@ describe("IComparable<T> contract", () => {
         for (const other of [{}, 0, "x", foreignValue(name)]) {
           expect(() => value.CompareTo(other), `${name}.CompareTo(${String(other)})`).toThrowNodaError("ArgumentException");
         }
+      });
+
+      it("LessThan, LessThanOrEqualTo, GreaterThan and GreaterThanOrEqualTo agree with CompareTo", () => {
+        const results = (other: unknown) =>
+          [value.LessThan(other), value.LessThanOrEqualTo(other), value.GreaterThan(other), value.GreaterThanOrEqualTo(other)];
+        expect(results(value)).toEqual([false, true, false, true]);
+        expect(results(null)).toEqual([false, false, true, true]);
+        expect(() => value.LessThan(foreignValue(name))).toThrowNodaError("ArgumentException");
       });
     });
   }

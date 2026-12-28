@@ -175,35 +175,35 @@ port(fixture, {
     const date2 = new LocalDate(2011, 1, 2);
     const date3 = new LocalDate(2011, 1, 5);
 
-    expect(date1.CompareTo(date2) < 0).toBe(false);
-    expect(date1.CompareTo(date3) < 0).toBe(true);
-    expect(date2.CompareTo(date1) < 0).toBe(false);
-    expect(date3.CompareTo(date1) < 0).toBe(false);
+    expect(date1.LessThan(date2)).toBe(false);
+    expect(date1.LessThan(date3)).toBe(true);
+    expect(date2.LessThan(date1)).toBe(false);
+    expect(date3.LessThan(date1)).toBe(false);
 
-    expect(date1.CompareTo(date2) <= 0).toBe(true);
-    expect(date1.CompareTo(date3) <= 0).toBe(true);
-    expect(date2.CompareTo(date1) <= 0).toBe(true);
-    expect(date3.CompareTo(date1) <= 0).toBe(false);
+    expect(date1.LessThanOrEqualTo(date2)).toBe(true);
+    expect(date1.LessThanOrEqualTo(date3)).toBe(true);
+    expect(date2.LessThanOrEqualTo(date1)).toBe(true);
+    expect(date3.LessThanOrEqualTo(date1)).toBe(false);
 
-    expect(date1.CompareTo(date2) > 0).toBe(false);
-    expect(date1.CompareTo(date3) > 0).toBe(false);
-    expect(date2.CompareTo(date1) > 0).toBe(false);
-    expect(date3.CompareTo(date1) > 0).toBe(true);
+    expect(date1.GreaterThan(date2)).toBe(false);
+    expect(date1.GreaterThan(date3)).toBe(false);
+    expect(date2.GreaterThan(date1)).toBe(false);
+    expect(date3.GreaterThan(date1)).toBe(true);
 
-    expect(date1.CompareTo(date2) >= 0).toBe(true);
-    expect(date1.CompareTo(date3) >= 0).toBe(false);
-    expect(date2.CompareTo(date1) >= 0).toBe(true);
-    expect(date3.CompareTo(date1) >= 0).toBe(true);
+    expect(date1.GreaterThanOrEqualTo(date2)).toBe(true);
+    expect(date1.GreaterThanOrEqualTo(date3)).toBe(false);
+    expect(date2.GreaterThanOrEqualTo(date1)).toBe(true);
+    expect(date3.GreaterThanOrEqualTo(date1)).toBe(true);
   },
 
   ComparisonOperators_DifferentCalendars_Throws() {
     const date1 = new LocalDate(2011, 1, 2);
     const date2 = new LocalDate(2011, 1, 3, CalendarSystem.Julian);
 
-    assertThrows("ArgumentException", () => (date1.CompareTo(date2) < 0).toString());
-    assertThrows("ArgumentException", () => (date1.CompareTo(date2) <= 0).toString());
-    assertThrows("ArgumentException", () => (date1.CompareTo(date2) > 0).toString());
-    assertThrows("ArgumentException", () => (date1.CompareTo(date2) >= 0).toString());
+    assertThrows("ArgumentException", () => (date1.LessThan(date2)).toString());
+    assertThrows("ArgumentException", () => (date1.LessThanOrEqualTo(date2)).toString());
+    assertThrows("ArgumentException", () => (date1.GreaterThan(date2)).toString());
+    assertThrows("ArgumentException", () => (date1.GreaterThanOrEqualTo(date2)).toString());
   },
 
   CompareTo_SameCalendar() {

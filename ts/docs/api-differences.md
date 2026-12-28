@@ -2,8 +2,8 @@
 
 Names are NodaTime's, PascalCase included, with the mechanical changes in
 [porting-conventions.md](porting-conventions.md): properties are getters, operators are named statics
-(`Duration.Add`), indexers are `Get`/`Set`, exceptions are `NodaError`s, and JS protocol members are camelCase
-(`toString`, `toJSON`/`fromJSON`, `valueOf`, `[Symbol.iterator]`). Everything else is below.
+(`Duration.Add`) or, for comparisons, methods (`a.LessThan(b)`), indexers are `Get`/`Set`, exceptions are `NodaError`s,
+and JS protocol members are camelCase (`toString`, `toJSON`/`fromJSON`, `valueOf`, `[Symbol.iterator]`). Everything else is below.
 `test/api/api.test.ts` checks the API against NodaTime by reflection; its exceptions are in `test/api/differences.ts`.
 
 ## Not ported
@@ -34,6 +34,7 @@ Names are NodaTime's, PascalCase included, with the mechanical changes in
 | Overloads `FromDays(int)` / `FromDays(double)` etc. | One method: integers take the integer path. `Duration.Divide(d, 2)` truncates like `d / 2L`. |
 | `Period`'s `long` fields | Stored and computed exactly; getters return the nearest `number` beyond 2⁵³ (`Period.MaxValue.Hours` is 2⁶³). |
 | `Equals(T)` + `Equals(object)`; `CompareTo(T)` + `CompareTo(object)` | One `Equals` / `CompareTo` each. `Equals` is false for other types; `CompareTo(null)` is positive; another type throws `ArgumentException`. Built-in comparers behave the same. |
+| `<`, `<=`, `>`, `>=` | `LessThan`, `LessThanOrEqualTo`, `GreaterThan`, `GreaterThanOrEqualTo`, as `CompareTo` orders. Not on `OffsetDateTime`, `ZonedDateTime`, `OffsetDate` or `OffsetTime`, which NodaTime doesn't order: use `OffsetDateTime.Comparer` / `ZonedDateTime.Comparer`. |
 | `DateTimeZone.Equals` | `Equals(other)` (reference equality; `FixedDateTimeZone` overrides it). |
 | Error messages printing flag enums | Print the numeric value. |
 | Read-only collections (`CanonicalIdMap`, `Aliases`, `ZoneLocations`, `PrimaryMapping`, `TzdbIds`, ...) | `ReadonlyMap` (mutators throw `NotSupportedException`) / frozen `readonly T[]`. |

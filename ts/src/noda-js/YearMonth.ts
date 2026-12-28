@@ -207,6 +207,26 @@ export class YearMonth implements IEquatable<YearMonth>, IComparable<YearMonth> 
     return this.TrustedCompareTo(that);
   }
 
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: YearMonth): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: YearMonth): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: YearMonth): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: YearMonth): boolean {
+    return this.CompareTo(other) >= 0;
+  }
+
   /**
    * Performs a comparison with another YearMonth, trusting that the calendar of the other date is already correct.
    * This avoids duplicate calendar checks.
@@ -214,8 +234,6 @@ export class YearMonth implements IEquatable<YearMonth>, IComparable<YearMonth> 
   private TrustedCompareTo(other: YearMonth): number {
     return this.Calendar.Compare(this.YearMonthDay, other.YearMonthDay);
   }
-
-  // Operators <, <=, > and >= are covered by CompareTo().
 
   // Not ported: GetHashCode() (omitted, as per the porting conventions)
 
@@ -285,7 +303,7 @@ export class YearMonth implements IEquatable<YearMonth>, IComparable<YearMonth> 
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("YearMonth");
   }

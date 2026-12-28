@@ -9,6 +9,10 @@ import { IsNodaError, type ArgumentException, type ArgumentOutOfRangeException, 
 
 interface Comparable<T> {
   CompareTo(other: T | null): number;
+  LessThan(other: T): boolean;
+  LessThanOrEqualTo(other: T): boolean;
+  GreaterThan(other: T): boolean;
+  GreaterThanOrEqualTo(other: T): boolean;
 }
 
 interface Equatable {
@@ -121,40 +125,40 @@ export const TestHelper = {
     expect(value.Equals({}), "Equals with the wrong type").toBe(false);
   },
 
-  /** C# < and > operators → CompareTo. */
+  /** C# < and > operators → LessThan, GreaterThan. */
   testOperatorComparison<T extends Comparable<T>>(value: T, equalValue: T, ...greaterValues: T[]): void {
     validateInput(value, equalValue, greaterValues, "greaterValue");
-    expect(value.CompareTo(value) > 0, "value > value").toBe(false);
-    expect(value.CompareTo(equalValue) > 0, "value > equalValue").toBe(false);
-    expect(equalValue.CompareTo(value) > 0, "equalValue > value").toBe(false);
-    expect(value.CompareTo(value) < 0, "value < value").toBe(false);
-    expect(value.CompareTo(equalValue) < 0, "value < equalValue").toBe(false);
-    expect(equalValue.CompareTo(value) < 0, "equalValue < value").toBe(false);
+    expect(value.GreaterThan(value), "value > value").toBe(false);
+    expect(value.GreaterThan(equalValue), "value > equalValue").toBe(false);
+    expect(equalValue.GreaterThan(value), "equalValue > value").toBe(false);
+    expect(value.LessThan(value), "value < value").toBe(false);
+    expect(value.LessThan(equalValue), "value < equalValue").toBe(false);
+    expect(equalValue.LessThan(value), "equalValue < value").toBe(false);
     for (const greaterValue of greaterValues) {
-      expect(value.CompareTo(greaterValue) > 0, "value > greaterValue").toBe(false);
-      expect(greaterValue.CompareTo(value) > 0, "greaterValue > value").toBe(true);
-      expect(value.CompareTo(greaterValue) < 0, "value < greaterValue").toBe(true);
-      expect(greaterValue.CompareTo(value) < 0, "greaterValue < value").toBe(false);
+      expect(value.GreaterThan(greaterValue), "value > greaterValue").toBe(false);
+      expect(greaterValue.GreaterThan(value), "greaterValue > value").toBe(true);
+      expect(value.LessThan(greaterValue), "value < greaterValue").toBe(true);
+      expect(greaterValue.LessThan(value), "greaterValue < value").toBe(false);
       // Now move up to the next pair...
       value = greaterValue;
     }
   },
 
-  /** C# ==, !=, <, <=, >, >= → Equals/CompareTo. */
+  /** C# ==, !=, <, <=, >, >= → Equals, LessThan, ... */
   testOperatorComparisonEquality<T extends Comparable<T> & Equatable>(value: T, equalValue: T, ...greaterValues: T[]): void {
     for (const greaterValue of greaterValues) {
       TestHelper.testOperatorEquality(value, equalValue, greaterValue);
     }
     TestHelper.testOperatorComparison(value, equalValue, ...greaterValues);
-    expect(value.CompareTo(value) >= 0, "value >= value").toBe(true);
-    expect(value.CompareTo(equalValue) >= 0, "value >= equalValue").toBe(true);
-    expect(value.CompareTo(value) <= 0, "value <= value").toBe(true);
-    expect(value.CompareTo(equalValue) <= 0, "value <= equalValue").toBe(true);
+    expect(value.GreaterThanOrEqualTo(value), "value >= value").toBe(true);
+    expect(value.GreaterThanOrEqualTo(equalValue), "value >= equalValue").toBe(true);
+    expect(value.LessThanOrEqualTo(value), "value <= value").toBe(true);
+    expect(value.LessThanOrEqualTo(equalValue), "value <= equalValue").toBe(true);
     for (const greaterValue of greaterValues) {
-      expect(value.CompareTo(greaterValue) >= 0, "value >= greaterValue").toBe(false);
-      expect(greaterValue.CompareTo(value) >= 0, "greaterValue >= value").toBe(true);
-      expect(value.CompareTo(greaterValue) <= 0, "value <= greaterValue").toBe(true);
-      expect(greaterValue.CompareTo(value) <= 0, "greaterValue <= value").toBe(false);
+      expect(value.GreaterThanOrEqualTo(greaterValue), "value >= greaterValue").toBe(false);
+      expect(greaterValue.GreaterThanOrEqualTo(value), "greaterValue >= value").toBe(true);
+      expect(value.LessThanOrEqualTo(greaterValue), "value <= greaterValue").toBe(true);
+      expect(greaterValue.LessThanOrEqualTo(value), "greaterValue <= value").toBe(false);
       // Now move up to the next pair...
       value = greaterValue;
     }

@@ -679,6 +679,26 @@ export class Duration implements IEquatable<Duration>, IComparable<Duration> {
     const dayComparison = CompareNumbers(this._days, that._days);
     return dayComparison !== 0 ? dayComparison : CompareNumbers(this._nanoOfDay, that._nanoOfDay);
   }
+
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: Duration): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: Duration): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: Duration): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: Duration): boolean {
+    return this.CompareTo(other) >= 0;
+  }
   // #endregion
 
   /**
@@ -976,7 +996,7 @@ export class Duration implements IEquatable<Duration>, IComparable<Duration> {
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("Duration");
   }

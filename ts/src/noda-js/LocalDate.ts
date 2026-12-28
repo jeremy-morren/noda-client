@@ -394,7 +394,6 @@ export class LocalDate implements IEquatable<LocalDate>, IComparable<LocalDate> 
 
   // Comparison operators: note that we can't use YearMonthDayCalendar.Compare, as only the calendar knows whether it can use
   // naive comparisons.
-  // Operators <, <=, > and >= are covered by CompareTo().
 
   /**
    * Indicates whether this date is earlier, later or the same as another one.
@@ -417,6 +416,26 @@ export class LocalDate implements IEquatable<LocalDate>, IComparable<LocalDate> 
     const that = other as LocalDate;
     Preconditions.CheckArgument(this.CalendarOrdinal === that.CalendarOrdinal, "other", "Only values with the same calendar system can be compared");
     return this.TrustedCompareTo(that);
+  }
+
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: LocalDate): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: LocalDate): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: LocalDate): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: LocalDate): boolean {
+    return this.CompareTo(other) >= 0;
   }
 
   /**
@@ -681,7 +700,7 @@ export class LocalDate implements IEquatable<LocalDate>, IComparable<LocalDate> 
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("LocalDate");
   }

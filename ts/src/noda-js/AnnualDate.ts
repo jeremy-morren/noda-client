@@ -151,7 +151,27 @@ export class AnnualDate implements IEquatable<AnnualDate>, IComparable<AnnualDat
     return this._value.CompareTo((other as AnnualDate)._value);
   }
 
-  // Operators ==, !=, <, <=, > and >= are covered by Equals() and CompareTo().
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: AnnualDate): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: AnnualDate): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: AnnualDate): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: AnnualDate): boolean {
+    return this.CompareTo(other) >= 0;
+  }
+
+  // Operators == and != are covered by Equals().
 
   // #region XML serialization
   // Not ported: AddSchema, IXmlSerializable.GetSchema, ReadXml, WriteXml (XML serialization)
@@ -175,7 +195,7 @@ export class AnnualDate implements IEquatable<AnnualDate>, IComparable<AnnualDat
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("AnnualDate");
   }

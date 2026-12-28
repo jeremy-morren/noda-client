@@ -329,6 +329,26 @@ export class LocalDateTime implements IEquatable<LocalDateTime>, IComparable<Loc
     return this._time.CompareTo(that._time);
   }
 
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: LocalDateTime): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: LocalDateTime): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: LocalDateTime): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: LocalDateTime): boolean {
+    return this.CompareTo(other) >= 0;
+  }
+
   /**
    * Add the specified period to the date and time.
    * Fields are added in descending order of significance (years first, then months, and so on).
@@ -740,7 +760,7 @@ export class LocalDateTime implements IEquatable<LocalDateTime>, IComparable<Loc
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("LocalDateTime");
   }

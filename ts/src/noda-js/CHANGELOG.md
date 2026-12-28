@@ -5,6 +5,10 @@ are documented in this file. The format is based on [Keep a Changelog](https://k
 under Unreleased as they're merged; releasing turns it into the version's section.
 
 ## [Unreleased]
+### Added
+- `LessThan`, `LessThanOrEqualTo`, `GreaterThan` and `GreaterThanOrEqualTo` (C#'s `<`, `<=`, `>`, `>=`) on `AnnualDate`,
+  `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `Offset` and `YearMonth`.
+
 ### Removed
 - `noda-js/windows` (`WindowsIdDateTimeZoneProvider`, `GetCldrWindowsZones`), which NodaTime doesn't have. Map a
   Windows ID with `tzdbSource.WindowsMapping.PrimaryMapping`.
