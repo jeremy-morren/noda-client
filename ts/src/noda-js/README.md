@@ -25,7 +25,7 @@ JSON.stringify(date);                                      // "\"2024-03-31\""
 
 C# names unchanged: properties are getters (`duration.TotalSeconds`), methods are methods (`date.PlusDays(1)`).
 JS protocol members keep JS names: `toString()`, `toJSON()` / `static fromJSON()`, `valueOf()` (throws, so `a < b`
-fails: use `CompareTo`), `[Symbol.iterator]`. Indexers are `Get(...)`.
+fails: use `a.LessThan(b)` etc. or `CompareTo`), `[Symbol.iterator]`. Indexers are `Get(...)`.
 
 ## Entry points
 

@@ -206,6 +206,26 @@ export class Instant implements IEquatable<Instant>, IComparable<Instant> {
     Preconditions.CheckArgument(other instanceof Instant, "obj", "Object must be of type NodaTime.Instant.");
     return this._duration.CompareTo((other as Instant)._duration);
   }
+
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: Instant): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: Instant): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: Instant): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: Instant): boolean {
+    return this.CompareTo(other) >= 0;
+  }
   // #endregion
 
   // #region Object overrides
@@ -625,7 +645,7 @@ export class Instant implements IEquatable<Instant>, IComparable<Instant> {
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("Instant");
   }

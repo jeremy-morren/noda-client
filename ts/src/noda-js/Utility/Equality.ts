@@ -35,4 +35,12 @@ export interface IComparable<T> {
   CompareTo(other: T | null): number;
   /** IComparable.CompareTo(object): as above for a T; positive for null; throws ArgumentException for anything else. */
   CompareTo(other: unknown): number;
+  /** C#'s `operator <`. */
+  LessThan(other: T): boolean;
+  /** C#'s `operator <=`. */
+  LessThanOrEqualTo(other: T): boolean;
+  /** C#'s `operator >`. */
+  GreaterThan(other: T): boolean;
+  /** C#'s `operator >=`. */
+  GreaterThanOrEqualTo(other: T): boolean;
 }

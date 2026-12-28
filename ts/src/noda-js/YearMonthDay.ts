@@ -110,6 +110,26 @@ export class YearMonthDay implements IComparable<YearMonthDay>, IEquatable<YearM
     return this._value < that._value ? -1 : this._value > that._value ? 1 : 0;
   }
 
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: YearMonthDay): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: YearMonthDay): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: YearMonthDay): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: YearMonthDay): boolean {
+    return this.CompareTo(other) >= 0;
+  }
+
   Equals(other: YearMonthDay): boolean;
   /** @inheritDoc */
   Equals(other: unknown): boolean;
@@ -118,7 +138,7 @@ export class YearMonthDay implements IComparable<YearMonthDay>, IEquatable<YearM
   }
 
   // Not ported: GetHashCode (omitted, as per the porting conventions)
-  // Operators ==, !=, <, <=, >, >= are covered by Equals() and CompareTo().
+  // Operators == and != are covered by Equals().
 
   valueOf(): never {
     return ThrowValueOf("YearMonthDay");

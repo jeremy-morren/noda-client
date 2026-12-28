@@ -469,6 +469,26 @@ export class LocalTime implements IEquatable<LocalTime>, IComparable<LocalTime> 
     return this._nanoseconds < that._nanoseconds ? -1 : this._nanoseconds > that._nanoseconds ? 1 : 0;
   }
 
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: LocalTime): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: LocalTime): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: LocalTime): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: LocalTime): boolean {
+    return this.CompareTo(other) >= 0;
+  }
+
   // Not ported: GetHashCode
 
   /**
@@ -638,7 +658,7 @@ export class LocalTime implements IEquatable<LocalTime>, IComparable<LocalTime> 
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("LocalTime");
   }

@@ -156,10 +156,10 @@ const mainBodies = {
     expect(value1.Equals(value2)).toBe(false); // C# ==
     expect(!value1.Equals(value2)).toBe(true); // C# !=
 
-    assertThrows("ArgumentException", () => (value1.CompareTo(value2) < 0).toString());
-    assertThrows("ArgumentException", () => (value1.CompareTo(value2) <= 0).toString());
-    assertThrows("ArgumentException", () => (value1.CompareTo(value2) > 0).toString());
-    assertThrows("ArgumentException", () => (value1.CompareTo(value2) >= 0).toString());
+    assertThrows("ArgumentException", () => (value1.LessThan(value2)).toString());
+    assertThrows("ArgumentException", () => (value1.LessThanOrEqualTo(value2)).toString());
+    assertThrows("ArgumentException", () => (value1.GreaterThan(value2)).toString());
+    assertThrows("ArgumentException", () => (value1.GreaterThanOrEqualTo(value2)).toString());
   },
 
   CompareTo_SameCalendar() {

@@ -230,6 +230,26 @@ export class Offset implements IEquatable<Offset>, IComparable<Offset> {
     const that = other as Offset;
     return this._seconds < that._seconds ? -1 : this._seconds > that._seconds ? 1 : 0;
   }
+
+  /** C#'s `operator <`: true if this value is less than `other`, as {@link CompareTo} orders them. */
+  LessThan(other: Offset): boolean {
+    return this.CompareTo(other) < 0;
+  }
+
+  /** C#'s `operator <=`: true if this value is less than or equal to `other`, as {@link CompareTo} orders them. */
+  LessThanOrEqualTo(other: Offset): boolean {
+    return this.CompareTo(other) <= 0;
+  }
+
+  /** C#'s `operator >`: true if this value is greater than `other`, as {@link CompareTo} orders them. */
+  GreaterThan(other: Offset): boolean {
+    return this.CompareTo(other) > 0;
+  }
+
+  /** C#'s `operator >=`: true if this value is greater than or equal to `other`, as {@link CompareTo} orders them. */
+  GreaterThanOrEqualTo(other: Offset): boolean {
+    return this.CompareTo(other) >= 0;
+  }
   // #endregion
 
   // #region IEquatable<Offset> Members
@@ -377,7 +397,7 @@ export class Offset implements IEquatable<Offset>, IComparable<Offset> {
   }
   // #endregion
 
-  /** Throws a TypeError: use {@link CompareTo} or {@link Equals} instead of relational operators. */
+  /** Throws a TypeError: use {@link LessThan} etc., {@link CompareTo} or {@link Equals} instead of relational operators. */
   valueOf(): never {
     return ThrowValueOf("Offset");
   }

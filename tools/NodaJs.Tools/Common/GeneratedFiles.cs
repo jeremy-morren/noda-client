@@ -1,9 +1,12 @@
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace NodaJs.Tools.Common;
 
-/// <summary>Writes generated files with a header, only when changed, and deletes stale ones.</summary>
-public sealed class GeneratedFiles
+/// <summary>
+/// Writes generated files with a header, only when changed (other than the versions in the header), and deletes stale ones.
+/// </summary>
+public sealed partial class GeneratedFiles
 {
     private readonly string _tool;
     private readonly HashSet<string> _written = new(StringComparer.OrdinalIgnoreCase);
@@ -32,11 +35,23 @@ public sealed class GeneratedFiles
         var path = Path.GetFullPath(Path.Combine(ToolEnvironment.RepoRoot, relativePath));
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         _written.Add(path);
-        if (File.Exists(path) && File.ReadAllText(path) == content)
+        if (File.Exists(path) && WithoutVersions(File.ReadAllText(path)) == WithoutVersions(content))
             return;
         File.WriteAllText(path, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         _changed++;
         Console.WriteLine($"  wrote {relativePath.Replace('\\', '/')}");
+    }
+
+    private const string HeaderEnd = "// </auto-generated>";
+
+    /// <summary>The NodaTime commit, with the .NET and ICU versions after it, in a header.</summary>
+    [GeneratedRegex(@"(?<=\bNodaTime(\.TzdbCompiler)?) [0-9a-f]{8}\b(, \.NET \S+, ICU [\d.]*\d)?")]
+    private static partial Regex Versions { get; }
+
+    private static string WithoutVersions(string content)
+    {
+        var end = content.IndexOf(HeaderEnd, StringComparison.Ordinal);
+        return end < 0 ? content : Versions.Replace(content[..end], "") + content[end..];
     }
 
     public void WriteBinary(string relativePath, byte[] content)
