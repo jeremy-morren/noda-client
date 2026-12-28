@@ -10,7 +10,7 @@ and JS protocol members are camelCase (`toString`, `toJSON`/`fromJSON`, `valueOf
 
 | Area | Instead |
 |---|---|
-| `CalendarSystem.HebrewCivil`, `HebrewScriptural`, `GetHebrewCalendar`, `GetIslamicCalendar`, `IslamicBcl`, `PersianSimple`, `PersianArithmetic`, `PersianAstronomical`, `UmAlQura`, `Badi` | Same names from `noda-js/calendars/hebrew` (`/islamic`, `/persian`, `/umalqura`, `/badi`, `/all`), for tree shaking. Importing one registers it for `CalendarSystem.ForId` / `Ids`; `ForId` of an unloaded one throws `NotSupportedException`. |
+| `CalendarSystem.Coptic`, `HebrewCivil`, `HebrewScriptural`, `GetHebrewCalendar`, `GetIslamicCalendar`, `IslamicBcl`, `PersianSimple`, `PersianArithmetic`, `PersianAstronomical`, `UmAlQura`, `Badi` | Same names from `noda-js/calendars/coptic` (`/hebrew`, `/islamic`, `/persian`, `/umalqura`, `/badi`, `/all`), for tree shaking. Importing one registers it for `CalendarSystem.ForId` / `Ids`; `ForId` of an unloaded one throws `NotSupportedException`. |
 | `DateTimeZoneProviders` | Import a provider: `tzdb` (`noda-js/tzdb/bundled`), `SystemDateTimeZoneProvider` (`noda-js/system`). |
 | `BclDateTimeZone` on Unix (`FromUnixAdjustmentRule`, `FixUnixTransitions`, `AreWindowsStyleRules`) | `TimeZoneInfo` data is read only on Windows; elsewhere `Intl` ([Timezones.md](Timezones.md)). |
 | BCL interop (`DateTime`, `DateTimeOffset`, `TimeSpan`, `DateOnly`, `TimeOnly`, `TimeProvider`, `Stopwatch`, `System.DayOfWeek`) | `Instant.FromJsDate(date)`, `instant.ToJsDate()` (millisecond precision). |
@@ -36,6 +36,7 @@ and JS protocol members are camelCase (`toString`, `toJSON`/`fromJSON`, `valueOf
 | `Equals(T)` + `Equals(object)`; `CompareTo(T)` + `CompareTo(object)` | One `Equals` / `CompareTo` each. `Equals` is false for other types; `CompareTo(null)` is positive; another type throws `ArgumentException`. Built-in comparers behave the same. |
 | `<`, `<=`, `>`, `>=` | `LessThan`, `LessThanOrEqualTo`, `GreaterThan`, `GreaterThanOrEqualTo`, as `CompareTo` orders. Not on `OffsetDateTime`, `ZonedDateTime`, `OffsetDate` or `OffsetTime`, which NodaTime doesn't order: use `OffsetDateTime.Comparer` / `ZonedDateTime.Comparer`. |
 | `DateTimeZone.Equals` | `Equals(other)` (reference equality; `FixedDateTimeZone` overrides it). |
+| Coptic, Hebrew, Islamic, Um Al Qura, Persian and Badíʿ dates format with Gregorian month names (`January`), or none past the 12th | Their own month names (`Tout`, `Tishri`, `Muharram`, `Farvardin`, `Bahá`): in the culture's language from ICU, Badíʿ transliterated. Beside its name, Ayyám-i-Há's days count from 1. Parsing is unchanged. |
 | Error messages printing flag enums | Print the numeric value. |
 | Read-only collections (`CanonicalIdMap`, `Aliases`, `ZoneLocations`, `PrimaryMapping`, `TzdbIds`, ...) | `ReadonlyMap` (mutators throw `NotSupportedException`) / frozen `readonly T[]`. |
 | .NET exceptions | `NodaError`s: `Codes` is the type then its bases (`["SkippedTimeException", "ArgumentOutOfRangeException", "ArgumentException", "SystemException"]`). Check with `IsNodaError(e, "ArgumentException")`, which matches derived types. NodaTime's own exceptions are classes. |

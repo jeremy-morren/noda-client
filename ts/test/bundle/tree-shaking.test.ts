@@ -32,11 +32,12 @@ async function bundleWithInputs(source: string): Promise<{ code: string; inputs:
 
 // The non-core calendars' calculators and data, by entry point (noda-js/calendars/<name>).
 const calendarFiles: Record<string, string[]> = {
-  hebrew: ["HebrewMonthConverter.ts", "HebrewScripturalCalculator.ts", "HebrewYearMonthDayCalculator.ts"],
+  coptic: ["CopticYearMonthDayCalculator.ts", "CopticMonthNames.generated.ts"],
+  hebrew: ["HebrewMonthConverter.ts", "HebrewScripturalCalculator.ts", "HebrewYearMonthDayCalculator.ts", "HebrewMonthNames.generated.ts"],
   islamic: ["IslamicYearMonthDayCalculator.ts"],
-  persian: ["PersianYearMonthDayCalculator.ts", "PersianYearMonthDayCalculatorAstronomicalData.generated.ts"],
+  persian: ["PersianYearMonthDayCalculator.ts", "PersianYearMonthDayCalculatorAstronomicalData.generated.ts", "PersianMonthNames.generated.ts"],
   umalqura: ["UmAlQuraYearMonthDayCalculator.ts", "UmAlQuraYearMonthDayCalculatorData.generated.ts"],
-  badi: ["BadiYearMonthDayCalculator.ts", "BadiYearMonthDayCalculatorData.generated.ts"],
+  badi: ["BadiYearMonthDayCalculator.ts", "BadiYearMonthDayCalculatorData.generated.ts", "BadiMonthNames.generated.ts"],
 };
 
 function systemFiles(inputs: string[]): string[] {
@@ -187,14 +188,23 @@ describe("tree shaking", () => {
     expect(code).not.toContain("enero");
   }, 60000);
 
-  it("core calendars only (ISO, Gregorian, Julian, Coptic): no other calendar's code or data", async () => {
+  it("core calendars only (ISO, Gregorian, Julian): no other calendar's code or data", async () => {
     const { inputs } = await bundleWithInputs(`
       import { CalendarSystem, LocalDate } from "./src/noda-js/index.ts";
       const date = new LocalDate(2024, 3, 1);
-      console.log(date.WithCalendar(CalendarSystem.Julian), date.WithCalendar(CalendarSystem.Coptic), CalendarSystem.ForId("Gregorian"), CalendarSystem.Ids);
+      console.log(date.WithCalendar(CalendarSystem.Julian), CalendarSystem.ForId("Gregorian"), CalendarSystem.Ids);
     `);
     expect(inputs).toContain("src/noda-js/CalendarSystem.ts");
     expect(bundledCalendars(inputs)).toEqual([]);
+  }, 60000);
+
+  it("noda-js/calendars/coptic: only the Coptic calendar", async () => {
+    const { inputs } = await bundleWithInputs(`
+      import { LocalDate } from "./src/noda-js/index.ts";
+      import { Coptic } from "./src/noda-js/entries/calendars/coptic.ts";
+      console.log(new LocalDate(2024, 3, 1).WithCalendar(Coptic));
+    `);
+    expect(bundledCalendars(inputs)).toEqual(["coptic"]);
   }, 60000);
 
   it("noda-js/calendars/hebrew: only the Hebrew calendar", async () => {

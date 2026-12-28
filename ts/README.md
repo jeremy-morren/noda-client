@@ -83,11 +83,11 @@ LocalDatePattern.Create("D", NodaCultureInfo.CurrentCulture).Format(date);
 
 ### Other calendar systems
 
-ISO (the default), Gregorian, Julian and Coptic are in `CalendarSystem`; the others are separate imports:
+ISO (the default), Gregorian and Julian are in `CalendarSystem`; the others are separate imports:
 
 ```ts
 import { HebrewCivil } from "noda-js/calendars/hebrew";
-import { GetIslamicCalendar } from "noda-js/calendars/islamic"; // also /persian, /umalqura, /badi, or /all
+import { GetIslamicCalendar } from "noda-js/calendars/islamic"; // also /coptic, /persian, /umalqura, /badi, or /all
 import { IslamicEpoch, IslamicLeapYearPattern } from "noda-js";
 
 new LocalDate(2024, 3, 1).WithCalendar(HebrewCivil);                    // 21 Adar I 5784: year 5784, month 6, day 21
@@ -131,7 +131,7 @@ booking.at.InZone(booking.zone);   // a ZonedDateTime
 Booking.encode(booking);           // back to the JSON form
 
 // The schemas read ISO values; .WithCalendar(calendar) returns a schema for another calendar (the original is unchanged).
-const CopticDate = NodaZ.LocalDate.WithCalendar(CalendarSystem.Coptic);
+const CopticDate = NodaZ.LocalDate.WithCalendar(Coptic); // from noda-js/calendars/coptic
 CopticDate.parse("1740-06-21");    // 1740-06-21 in the Coptic calendar, which is 29 February 2024 (ISO)
 
 Booking.safeParse({ at: 42, nights: ["2024-02-30"], zone: "Europe/Madrid" });

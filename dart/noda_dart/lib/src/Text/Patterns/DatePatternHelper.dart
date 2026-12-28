@@ -7,8 +7,11 @@ import 'package:meta/meta.dart';
 
 import '../../CalendarSystem.dart';
 import '../../Calendars/Era.dart';
+import '../../Calendars/ICalendarCustomMonthNames.dart';
 import '../../Globalization/NodaFormatInfo.dart';
+import '../../LocalDate.dart';
 import '../Delegates.dart';
+import '../FormatHelper.dart';
 import '../InvalidPatternException.dart';
 import '../LocalDatePatternParser.dart';
 import '../ParseBucket.dart';
@@ -52,8 +55,10 @@ abstract final class DatePatternHelper {
   }
 
   /// Creates a character handler for the month-of-year specifier (M).
+  /// (noda_dart: [dateGetter] gives the date for calendars with their own month names; [wholeMonth] if its day isn't the value's.)
   static CharacterHandler<TResult, TBucket> CreateMonthOfYearHandler<TResult, TBucket extends ParseBucket<TResult>>(
-      int Function(TResult) numberGetter, void Function(TBucket, int) textSetter, void Function(TBucket, int) numberSetter) {
+      int Function(TResult) numberGetter, void Function(TBucket, int) textSetter, void Function(TBucket, int) numberSetter,
+      [LocalDate Function(TResult)? dateGetter, bool wholeMonth = false]) {
     return (pattern, builder) {
       int count = pattern.GetRepeatCount(4);
       PatternFields field;
@@ -80,7 +85,7 @@ abstract final class DatePatternHelper {
 
           // Hack: see below
           // (noda_dart: the holder is passed as the action's target; see SteppedPatternBuilder.AddFormatAction.)
-          var holder = _MonthFormatActionHolder<TResult, TBucket>(format, count, numberGetter);
+          var holder = _MonthFormatActionHolder<TResult, TBucket>(format, count, numberGetter, dateGetter, wholeMonth);
           builder.AddFormatAction(holder._DummyMethod, holder);
           break;
         default:
@@ -90,12 +95,13 @@ abstract final class DatePatternHelper {
     };
   }
 
-  /// Creates a character handler for the day specifier (d).
+  /// Creates a character handler for the day specifier (d). (noda_dart: [dateGetter] as in [CreateMonthOfYearHandler].)
   static CharacterHandler<TResult, TBucket> CreateDayHandler<TResult, TBucket extends ParseBucket<TResult>>(
       int Function(TResult) dayOfMonthGetter,
       int Function(TResult) dayOfWeekGetter,
       void Function(TBucket, int) dayOfMonthSetter,
-      void Function(TBucket, int) dayOfWeekSetter) {
+      void Function(TBucket, int) dayOfWeekSetter,
+      LocalDate Function(TResult) dateGetter) {
     return (pattern, builder) {
       int count = pattern.GetRepeatCount(4);
       PatternFields field;
@@ -105,8 +111,9 @@ abstract final class DatePatternHelper {
           field = PatternFields.DayOfMonth;
           // Handle real maximum value in the bucket
           builder.AddParseValueAction(count, 2, pattern.Current, 1, 99, dayOfMonthSetter);
-          builder.AddFormatLeftPad(
-              count, dayOfMonthGetter, /* assumeNonNegative: */ true, /* assumeFitsInCount: */ count == 2);
+          // noda_dart: C# calls AddFormatLeftPad.
+          var holder = _DayFormatActionHolder<TResult>(count, dayOfMonthGetter, dateGetter);
+          builder.AddFormatAction(holder._DummyMethod, holder);
           break;
         case 3:
         case 4:
@@ -166,11 +173,16 @@ final class _MonthFormatActionHolder<TResult, TBucket extends ParseBucket<TResul
   final int _count;
   final NodaFormatInfo _formatInfo;
   final int Function(TResult) _getter;
+  final LocalDate Function(TResult)? _dateGetter;
+  final bool _wholeMonth;
 
-  _MonthFormatActionHolder(NodaFormatInfo formatInfo, int count, int Function(TResult) getter)
+  _MonthFormatActionHolder(NodaFormatInfo formatInfo, int count, int Function(TResult) getter,
+      LocalDate Function(TResult)? dateGetter, bool wholeMonth)
       : _count = count,
         _formatInfo = formatInfo,
-        _getter = getter;
+        _getter = getter,
+        _dateGetter = dateGetter,
+        _wholeMonth = wholeMonth;
 
   void _DummyMethod(TResult value, StringBuffer builder) {
     // This method is never called. We use it to create a delegate with a target that implements
@@ -185,6 +197,45 @@ final class _MonthFormatActionHolder<TResult, TBucket extends ParseBucket<TResul
     List<String> textValues = _count == 3
         ? (genitive ? _formatInfo.ShortMonthGenitiveNames : _formatInfo.ShortMonthNames)
         : (genitive ? _formatInfo.LongMonthGenitiveNames : _formatInfo.LongMonthNames);
-    return (value, sb) => sb.write(textValues[_getter(value)]);
+    return (value, sb) {
+      // noda_dart: calendars with their own month names.
+      var date = _dateGetter?.call(value);
+      var calculator = date?.Calendar.YearMonthDayCalculator;
+      if (date != null && calculator is ICalendarCustomMonthNames) {
+        sb.write((calculator as ICalendarCustomMonthNames)
+            .GetMonthName(date.Year, date.Month, _wholeMonth ? null : date.Day, _formatInfo, _count == 3, genitive));
+        return;
+      }
+      sb.write(textValues[_getter(value)]);
+    };
+  }
+}
+
+// noda_dart: new code. As _MonthFormatActionHolder: beside a month's name, the day is the one that goes with the name.
+final class _DayFormatActionHolder<TResult> implements SteppedPatternBuilderIPostPatternParseFormatAction<TResult> {
+  final int _count;
+  final int Function(TResult) _getter;
+  final LocalDate Function(TResult) _dateGetter;
+
+  _DayFormatActionHolder(this._count, this._getter, this._dateGetter);
+
+  void _DummyMethod(TResult value, StringBuffer builder) => throw StateError('This method should never be called');
+
+  int _GetDayOfNamedMonth(TResult value) {
+    var date = _dateGetter(value);
+    var calculator = date.Calendar.YearMonthDayCalculator;
+    return calculator is ICalendarCustomMonthNames
+        ? (calculator as ICalendarCustomMonthNames).GetDayOfNamedMonth(date.Year, date.Month, date.Day)
+        : _getter(value);
+  }
+
+  @override
+  SteppedPatternBuilderFormatAction<TResult> BuildFormatAction(PatternFields finalFields) {
+    bool named = (finalFields & (PatternFields.MonthOfYearText | PatternFields.MonthOfYearNumeric)) == PatternFields.MonthOfYearText;
+    var selector = named ? _GetDayOfNamedMonth : _getter;
+    // As SteppedPatternBuilder.AddFormatLeftPad.
+    return _count == 2
+        ? (value, sb) => FormatHelper.Format2DigitsNonNegative(selector(value), sb)
+        : (value, sb) => FormatHelper.LeftPadNonNegative(selector(value), _count, sb);
   }
 }

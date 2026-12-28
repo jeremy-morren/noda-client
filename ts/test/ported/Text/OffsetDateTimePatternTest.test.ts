@@ -13,6 +13,7 @@ import {
   OffsetDateTimePattern,
   type OffsetDateTime,
 } from "../../../src/noda-js/internal.ts";
+import { Coptic } from "../../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../../helpers/assertions.ts";
 import { scenarioCulture } from "../../helpers/decode.ts";
 import { port } from "../../helpers/scenarios.ts";
@@ -59,9 +60,9 @@ port(
 
     WithCalendar() {
       const pattern = OffsetDateTimePattern.CreateWithInvariantCulture("uuuu-MM-dd")
-        .WithCalendar(CalendarSystem.Coptic);
+        .WithCalendar(Coptic);
       const parsed = pattern.Parse("0284-08-29").Value;
-      assertNodaEqual(parsed.LocalDateTime, new LocalDateTime(284, 8, 29, 0, 0, CalendarSystem.Coptic));
+      assertNodaEqual(parsed.LocalDateTime, new LocalDateTime(284, 8, 29, 0, 0, Coptic));
     },
 
     ParseNull: () => assertParseNull(OffsetDateTimePattern.ExtendedIso),

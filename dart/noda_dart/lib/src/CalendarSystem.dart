@@ -224,9 +224,9 @@ final class CalendarSystem {
   /// purely mathematical calculator, applied proleptically to the period where the real calendar was observational.
   ///
   /// Please note that support for the Hebrew calendar is somewhat experimental,
-  /// particularly in terms of calculations involving adding or subtracting years. Additionally, text formatting
-  /// and parsing using month names is not currently supported, due to the challenges of handling leap months.
-  /// It is hoped that this will be improved in future versions.
+  /// particularly in terms of calculations involving adding or subtracting years. Additionally, text parsing using
+  /// month names is not currently supported, due to the challenges of handling leap months.
+  /// It is hoped that this will be improved in future versions. (noda_dart: formatting uses the Hebrew month names.)
   ///
   /// The implementation for this was taken from https://www.cs.tau.ac.il/~nachum/calendar-book/papers/calendar.ps,
   /// which is a public domain algorithm presumably equivalent to that given in the Calendrical Calculations book

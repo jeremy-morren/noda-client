@@ -12,6 +12,7 @@ import {
   LocalDateTime,
   NodaConstants,
 } from "../../../src/noda-js/internal.ts";
+import { Coptic } from "../../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../../helpers/assertions.ts";
 import { port } from "../../helpers/scenarios.ts";
 import { fixture } from "../../scenarios/Calendars/CopticCalendarSystemTest.generated.ts";
@@ -21,7 +22,7 @@ import { fixture } from "../../scenarios/Calendars/CopticCalendarSystemTest.gene
  */
 port(fixture, {
   CopticEpoch() {
-    const coptic = CalendarSystem.Coptic;
+    const coptic = Coptic;
     const copticEpoch = new LocalDateTime(1, 1, 1, 0, 0, coptic);
 
     const julian = CalendarSystem.Julian;
@@ -32,14 +33,14 @@ port(fixture, {
   },
 
   UnixEpoch() {
-    const coptic = CalendarSystem.Coptic;
+    const coptic = Coptic;
     const unixEpochInCopticCalendar = NodaConstants.UnixEpoch.InZone(DateTimeZone.Utc, coptic).LocalDateTime;
     const expected = new LocalDateTime(1686, 4, 23, 0, 0, coptic);
     assertNodaEqual(unixEpochInCopticCalendar, expected);
   },
 
   SampleDate() {
-    const copticCalendar = CalendarSystem.Coptic;
+    const copticCalendar = Coptic;
     const iso = new LocalDateTime(2004, 6, 9, 0, 0, 0, 0);
     const coptic = iso.WithCalendar(copticCalendar);
 
@@ -64,7 +65,7 @@ port(fixture, {
 
   // Really testing SingleEraCalculator...
   InvalidEra() {
-    assertThrows("ArgumentNullException", () => CalendarSystem.Coptic.GetAbsoluteYear(1720, null!));
-    assertThrows("ArgumentException", () => CalendarSystem.Coptic.GetAbsoluteYear(1720, Era.AnnoHegirae));
+    assertThrows("ArgumentNullException", () => Coptic.GetAbsoluteYear(1720, null!));
+    assertThrows("ArgumentException", () => Coptic.GetAbsoluteYear(1720, Era.AnnoHegirae));
   },
 });

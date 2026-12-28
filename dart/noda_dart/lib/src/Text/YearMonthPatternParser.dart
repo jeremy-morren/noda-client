@@ -38,7 +38,7 @@ final class YearMonthPatternParser implements IPatternParser<YearMonth> {
     'u': SteppedPatternBuilder.HandlePaddedField<YearMonth, YearMonthPatternParserYearMonthParseBucket>
         (4, PatternFields.Year, -9998, 9999, (value) => value.Year, (bucket, value) => bucket.DateBucket.Year = value),
     'M': DatePatternHelper.CreateMonthOfYearHandler<YearMonth, YearMonthPatternParserYearMonthParseBucket>
-        ((value) => value.Month, (bucket, value) => bucket.DateBucket.MonthOfYearText = value, (bucket, value) => bucket.DateBucket.MonthOfYearNumeric = value),
+        ((value) => value.Month, (bucket, value) => bucket.DateBucket.MonthOfYearText = value, (bucket, value) => bucket.DateBucket.MonthOfYearNumeric = value, (value) => value.StartDate, true),
     'c': DatePatternHelper.CreateCalendarHandler<YearMonth, YearMonthPatternParserYearMonthParseBucket>((value) => value.Calendar, (bucket, value) => bucket.DateBucket.Calendar = value),
     'g': DatePatternHelper.CreateEraHandler<YearMonth, YearMonthPatternParserYearMonthParseBucket>((date) => date.Era, (bucket) => bucket.DateBucket),
   };

@@ -5,8 +5,11 @@
 
 import 'package:meta/meta.dart';
 
+import '../Globalization/NodaFormatInfo.dart';
 import '../Utility/Preconditions.dart';
 import '../YearMonthDay.dart';
+import 'ICalendarCustomMonthNames.dart';
+import 'PersianMonthNames.generated.dart';
 // C#: Astronomical.AstronomicalLeapYearBits = Convert.FromBase64String("..."). tools/ generates the decoded bytes.
 import 'PersianYearMonthDayCalculatorAstronomicalData.generated.dart';
 import 'RegularYearMonthDayCalculator.dart';
@@ -17,7 +20,7 @@ import 'RegularYearMonthDayCalculator.dart';
 /// The constructor uses IsLeapYear to precompute lots of data; it is therefore important that
 /// the implementation of IsLeapYear in subclasses uses no instance fields.
 @internal
-abstract class PersianYearMonthDayCalculator extends RegularYearMonthDayCalculator {
+abstract class PersianYearMonthDayCalculator extends RegularYearMonthDayCalculator implements ICalendarCustomMonthNames {
   static const int _DaysPerNonLeapYear = (31 * 6) + (30 * 5) + 29;
   static const int _DaysPerLeapYear = _DaysPerNonLeapYear + 1;
   // Approximation; it'll be pretty close in all variants.
@@ -109,6 +112,14 @@ abstract class PersianYearMonthDayCalculator extends RegularYearMonthDayCalculat
   // C#: sealed override.
   @override
   int GetDaysInYear(int year) => IsLeapYear(year) ? _DaysPerLeapYear : _DaysPerNonLeapYear;
+
+  // noda_dart: ICalendarCustomMonthNames.
+  @override
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated, bool genitive) =>
+      GetCulturalMonthName(PersianMonthNames, month - 1, formatInfo, abbreviated, genitive);
+
+  @override
+  int GetDayOfNamedMonth(int year, int month, int day) => day;
 }
 
 /// Persian calendar using the simple 33-year cycle of 1, 5, 9, 13, 17, 22, 26, or 30.

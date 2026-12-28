@@ -160,6 +160,7 @@ public sealed partial class DocComments
     // Exported from noda-js/calendars/<name> instead (so bundles hold only imported calendars): named, not linked.
     private static readonly Dictionary<string, string> MovedMembers = new()
     {
+        ["NodaTime.CalendarSystem.Coptic"] = "coptic",
         ["NodaTime.CalendarSystem.HebrewCivil"] = "hebrew",
         ["NodaTime.CalendarSystem.HebrewScriptural"] = "hebrew",
         ["NodaTime.CalendarSystem.GetHebrewCalendar"] = "hebrew",

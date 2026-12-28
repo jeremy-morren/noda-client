@@ -1,6 +1,7 @@
 # .NET Tools
 
-Built with the exact .NET SDK (and runtime) in `global.json`.
+Built with the latest .NET SDK (and its runtime) of `global.json`'s major version. CI installs the newest, so its
+patches reach the generated files; a new major version also needs `TargetFramework` changed.
 
 - `NodaJs.Package`: reproducible release archives (`zip`, `tar-gzip`) for `ts/scripts/build/build-module.ts`.
 - `NodaJs.Tools`: generates `*.generated.ts` and `*.generated.dart` for both ports from .NET and NodaTime. Don't edit
@@ -13,15 +14,16 @@ node tools/generate.ts --only scenarios
 
 Building `NodaJs.Tools` fetches NodaTime at the ref in `nodatime-ref.txt` into `.nodatime/<ref>/` and
 references its projects. ICU is app-local (`IcuVersion`), so culture data is the same on every OS, except
-`ShortestDayNames` (.NET reads ICU's narrow names on Windows, its shorter ones elsewhere): generate on Windows. Files
-whose content is unchanged aren't rewritten, even if the versions in their headers moved.
+`ShortestDayNames` (.NET reads ICU's narrow names on Windows, its shorter ones elsewhere): generate on Windows, which
+reading the calendars' month names from ICU needs too. Files whose content is unchanged aren't rewritten, even if the
+versions in their headers moved.
 
 Paths below are relative to each port's `src/` (`ts/src/noda-js/`, `dart/noda_dart/lib/src/`) and `test/`
 (`ts/test/`, `dart/noda_dart/test/`):
 
 | Command     | Writes              | From |
 |-------------|---------------------|------|
-| `data`      | enums, `src/NodaConstants`, `src/Text/TextErrorMessages`, `src/Cultures/*` (`cultures.txt`), `src/Globalization/*`, `src/Calendars/*Data`, `src/TimeZones/TzdbBundledData` (and `testdata/tzdb/tzdata<version>.tar.gz`), `test/api/nodatime-api`, `test/golden/**` | Reflection over NodaTime; .NET `CultureInfo`; NodaTime's `TzdbCompiler`; NodaTime formatting values |
+| `data`      | enums, `src/NodaConstants`, `src/Text/TextErrorMessages`, `src/Cultures/*` (`cultures.txt`), `src/Globalization/*`, `src/Calendars/*Data`, `src/Calendars/*MonthNames`, `src/TimeZones/TzdbBundledData` (and `testdata/tzdb/tzdata<version>.tar.gz`), `test/api/nodatime-api`, `test/golden/**` | Reflection over NodaTime; .NET `CultureInfo`; NodaTime's `TzdbCompiler`; NodaTime formatting values |
 | `cldr`      | `src/Bcl/CldrWindowsZones` | CLDR `windowsZones.xml`, parsed by NodaTime's `CldrWindowsZonesParser` |
 | `scenarios` | `test/scenarios/**` | Every NUnit test case in `NodaTime.Test` and `NodaTime.TzdbCompiler.Test` |
 | `system-zones` | `testdata/system-zones.json` (not committed) | NodaTime's `BclDateTimeZoneSource` on this machine, for both ports' Windows comparison tests (`ts/scripts/test/export-system-zones.ts`) |

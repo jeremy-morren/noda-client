@@ -5,6 +5,7 @@
 
 import { expect } from "vitest";
 import { CalendarSystem, LocalDate, NodaFormatInfo, Offset, OffsetDatePattern, type OffsetDate } from "../../../src/noda-js/internal.ts";
+import { Coptic } from "../../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../../helpers/assertions.ts";
 import { scenarioCulture } from "../../helpers/decode.ts";
 import { port } from "../../helpers/scenarios.ts";
@@ -48,9 +49,9 @@ port(
 
     WithCalendar() {
       const pattern = OffsetDatePattern.CreateWithInvariantCulture("uuuu-MM-dd")
-        .WithCalendar(CalendarSystem.Coptic);
+        .WithCalendar(Coptic);
       const parsed = pattern.Parse("0284-08-29").Value;
-      assertNodaEqual(parsed.Date, new LocalDate(284, 8, 29, CalendarSystem.Coptic));
+      assertNodaEqual(parsed.Date, new LocalDate(284, 8, 29, Coptic));
     },
 
     ParseNull: () => assertParseNull(OffsetDatePattern.GeneralIso),

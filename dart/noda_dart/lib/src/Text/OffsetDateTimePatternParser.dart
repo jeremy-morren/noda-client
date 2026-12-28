@@ -45,9 +45,9 @@ final class OffsetDateTimePatternParser implements IPatternParser<OffsetDateTime
     'u': SteppedPatternBuilder.HandlePaddedField<OffsetDateTime, _OffsetDateTimePatternParserOffsetDateTimeParseBucket>
         (4, PatternFields.Year, -9998, 9999, (value) => value.Year, (bucket, value) => bucket.Date.Year = value),
     'M': DatePatternHelper.CreateMonthOfYearHandler<OffsetDateTime, _OffsetDateTimePatternParserOffsetDateTimeParseBucket>
-        ((value) => value.Month, (bucket, value) => bucket.Date.MonthOfYearText = value, (bucket, value) => bucket.Date.MonthOfYearNumeric = value),
+        ((value) => value.Month, (bucket, value) => bucket.Date.MonthOfYearText = value, (bucket, value) => bucket.Date.MonthOfYearNumeric = value, (value) => value.Date),
     'd': DatePatternHelper.CreateDayHandler<OffsetDateTime, _OffsetDateTimePatternParserOffsetDateTimeParseBucket>
-        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.Date.DayOfMonth = value, (bucket, value) => bucket.Date.DayOfWeek = value),
+        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.Date.DayOfMonth = value, (bucket, value) => bucket.Date.DayOfWeek = value, (value) => value.Date),
     '.': TimePatternHelper.CreatePeriodHandler<OffsetDateTime, _OffsetDateTimePatternParserOffsetDateTimeParseBucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => bucket.Time.FractionalSeconds = value),
     ';': TimePatternHelper.CreateCommaDotHandler<OffsetDateTime, _OffsetDateTimePatternParserOffsetDateTimeParseBucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => bucket.Time.FractionalSeconds = value),
     ':': (pattern, builder) => builder.AddLiteral(builder.FormatInfo.TimeSeparator, ParseResult.TimeSeparatorMismatch<OffsetDateTime>),

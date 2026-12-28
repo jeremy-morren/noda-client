@@ -57,9 +57,9 @@ export class OffsetDatePatternParser implements IPatternParser<OffsetDate> {
       ["u", SteppedPatternBuilder.HandlePaddedField<OffsetDate, OffsetDatePatternParserOffsetDateParseBucket>(
         4, PatternFields.Year, -9998, 9999, value => value.Year, (bucket, value) => (bucket.Date.Year = value))],
       ["M", DatePatternHelper.CreateMonthOfYearHandler<OffsetDate, OffsetDatePatternParserOffsetDateParseBucket>(
-        value => value.Month, (bucket, value) => (bucket.Date.MonthOfYearText = value), (bucket, value) => (bucket.Date.MonthOfYearNumeric = value))],
+        value => value.Month, (bucket, value) => (bucket.Date.MonthOfYearText = value), (bucket, value) => (bucket.Date.MonthOfYearNumeric = value), value => value.Date)],
       ["d", DatePatternHelper.CreateDayHandler<OffsetDate, OffsetDatePatternParserOffsetDateParseBucket>(
-        value => value.Day, value => value.DayOfWeek, (bucket, value) => (bucket.Date.DayOfMonth = value), (bucket, value) => (bucket.Date.DayOfWeek = value))],
+        value => value.Day, value => value.DayOfWeek, (bucket, value) => (bucket.Date.DayOfMonth = value), (bucket, value) => (bucket.Date.DayOfWeek = value), value => value.Date)],
       ["c", DatePatternHelper.CreateCalendarHandler<OffsetDate, OffsetDatePatternParserOffsetDateParseBucket>(value => value.Date.Calendar, (bucket, value) => (bucket.Date.Calendar = value))],
       ["g", DatePatternHelper.CreateEraHandler<OffsetDate, OffsetDatePatternParserOffsetDateParseBucket>(value => value.Era, bucket => bucket.Date)],
       ["o", OffsetDatePatternParser.HandleOffset],

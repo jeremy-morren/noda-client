@@ -3,13 +3,14 @@
 import { describe, expect, it } from "vitest";
 import * as z from "zod";
 import { CalendarSystem, LocalDate } from "noda-js";
+import { Coptic } from "noda-js/calendars/coptic";
 import { tzdb } from "noda-js/tzdb/bundled";
 import NodaZ from "../../src/noda-js-zod/index.ts";
 import { decode, loadTzdbProvider, windowsProvider } from "../helpers/decode.ts";
 import { assertNodaEqual } from "../helpers/assertions.ts";
 import type { JsonGolden } from "../golden/types.ts";
 
-const coptic = CalendarSystem.Coptic;
+const coptic = Coptic;
 const julian = CalendarSystem.Julian;
 const leapDay = new LocalDate(2024, 2, 29);
 

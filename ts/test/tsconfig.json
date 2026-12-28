@@ -36,6 +36,9 @@
       "noda-js/cultures/all": [
         "../src/noda-js/Cultures/all.generated.ts"
       ],
+      "noda-js/calendars/coptic": [
+        "../src/noda-js/entries/calendars/coptic.ts"
+      ],
       "noda-js/linq": [
         "../src/noda-js/entries/linq.ts"
       ]

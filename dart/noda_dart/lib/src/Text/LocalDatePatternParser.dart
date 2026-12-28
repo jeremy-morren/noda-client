@@ -42,9 +42,9 @@ final class LocalDatePatternParser implements IPatternParser<LocalDate> {
     'u': SteppedPatternBuilder.HandlePaddedField<LocalDate, LocalDatePatternParserLocalDateParseBucket>
         (4, PatternFields.Year, -9998, 9999, (value) => value.Year, (bucket, value) => bucket.Year = value),
     'M': DatePatternHelper.CreateMonthOfYearHandler<LocalDate, LocalDatePatternParserLocalDateParseBucket>
-        ((value) => value.Month, (bucket, value) => bucket.MonthOfYearText = value, (bucket, value) => bucket.MonthOfYearNumeric = value),
+        ((value) => value.Month, (bucket, value) => bucket.MonthOfYearText = value, (bucket, value) => bucket.MonthOfYearNumeric = value, (value) => value),
     'd': DatePatternHelper.CreateDayHandler<LocalDate, LocalDatePatternParserLocalDateParseBucket>
-        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.DayOfMonth = value, (bucket, value) => bucket.DayOfWeek = value),
+        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.DayOfMonth = value, (bucket, value) => bucket.DayOfWeek = value, (value) => value),
     'c': DatePatternHelper.CreateCalendarHandler<LocalDate, LocalDatePatternParserLocalDateParseBucket>((value) => value.Calendar, (bucket, value) => bucket.Calendar = value),
     'g': DatePatternHelper.CreateEraHandler<LocalDate, LocalDatePatternParserLocalDateParseBucket>((date) => date.Era, (bucket) => bucket),
   };

@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <!-- Exactly the runtime global.json's SDK ships with (Directory.Build.targets), so output doesn't vary by machine. -->
+    <!-- Exactly the runtime the SDK ships with (Directory.Build.targets), not whichever is installed. -->
     <RollForward>Disable</RollForward>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

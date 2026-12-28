@@ -5,6 +5,10 @@ All notable changes to noda_dart are documented in this file. The format is base
 under Unreleased as they're merged; releasing turns it into the version's section.
 
 ## [Unreleased]
+### Changed
+- Coptic, Hebrew, Islamic, Um Al Qura, Persian and Badíʿ dates format with their calendar's month names (`Tout`,
+  `Tishri`, `Muharram`, `Farvardin`, `Bahá`) instead of Gregorian ones. Numeric patterns and parsing are unchanged.
+
 ### Removed
 - `package:noda_dart/windows.dart` (`WindowsIdDateTimeZoneProvider`, `GetCldrWindowsZones`), which NodaTime doesn't
   have. Map a Windows ID with `tzdbSource.WindowsMapping.PrimaryMapping`.

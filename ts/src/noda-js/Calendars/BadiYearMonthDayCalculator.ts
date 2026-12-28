@@ -12,6 +12,8 @@ import {
 } from "../internal.ts";
 // C#: YearInfoRaw = Convert.FromBase64String("..."). tools/NodaJs.Tools (calendars) generates the decoded bytes.
 import { YearInfoRaw } from "./BadiYearMonthDayCalculatorData.generated.ts";
+import { AyyamiHaName, BadiMonthNames } from "./BadiMonthNames.generated.ts";
+import type { ICalendarCustomMonthNames, NodaFormatInfo } from "../internal.ts";
 import { NewOverflowException } from "../internal.ts";
 
 // named constants to avoid use of raw numbers in the code
@@ -42,7 +44,7 @@ const BadiMinYear = 1;
  * See `Badi` (noda-js/calendars/badi) for details about the Badíʿ calendar.
  * @internal
  */
-export class BadiYearMonthDayCalculator extends YearMonthDayCalculator {
+export class BadiYearMonthDayCalculator extends YearMonthDayCalculator implements ICalendarCustomMonthNames {
   static readonly DaysInMonth = DaysInMonth;
 
   /**
@@ -264,4 +266,14 @@ export class BadiYearMonthDayCalculator extends YearMonthDayCalculator {
     const daysInMonth = month === Month18 ? DaysInMonth + BadiYearMonthDayCalculator.GetDaysInAyyamiHa(year) : DaysInMonth;
     Preconditions.CheckArgumentRange("day", day, 1, daysInMonth);
   }
+
+  // #region ICalendarCustomMonthNames (noda-js)
+  GetMonthName(_year: number, month: number, day: number | null, _formatInfo: NodaFormatInfo, _abbreviated: boolean, _genitive: boolean): string {
+    return month === Month18 && day !== null && day > DaysInMonth ? AyyamiHaName : BadiMonthNames[month - 1]!;
+  }
+
+  GetDayOfNamedMonth(_year: number, month: number, day: number): number {
+    return month === Month18 && day > DaysInMonth ? day - DaysInMonth : day;
+  }
+  // #endregion
 }

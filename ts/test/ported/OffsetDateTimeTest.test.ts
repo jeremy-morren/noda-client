@@ -24,6 +24,7 @@ import {
   TimeAdjusters,
   ZonedDateTime,
 } from "../../src/noda-js/internal.ts";
+import { Coptic } from "../../src/noda-js/entries/calendars/coptic.ts";
 import { tzdb } from "../../src/noda-js/entries/tzdb-bundled.ts";
 import { assertNodaEqual, assertThrows } from "../helpers/assertions.ts";
 import { port } from "../helpers/scenarios.ts";
@@ -136,7 +137,7 @@ port(fixture, {
     const control = new OffsetDateTime(localControl, Offset.Zero);
     const negativeOffset = control.LocalDateTime.WithOffset(Offset.FromHours(-1));
     const positiveOffset = control.LocalDateTime.WithOffset(Offset.FromHours(1));
-    const differentCalendar = control.LocalDateTime.WithCalendar(CalendarSystem.Coptic).WithOffset(Offset.FromHours(5));
+    const differentCalendar = control.LocalDateTime.WithCalendar(Coptic).WithOffset(Offset.FromHours(5));
     // Later instant, earlier local
     const earlierLocal = control.LocalDateTime.PlusHours(-2).WithOffset(Offset.FromHours(-10));
     // Same offset, previous day
@@ -173,7 +174,7 @@ port(fixture, {
     const localControl = new LocalDateTime(2013, 4, 2, 19, 54);
     const control = new OffsetDateTime(localControl, Offset.Zero);
     const equalAndOppositeChanges = control.LocalDateTime.PlusHours(1).WithOffset(Offset.FromHours(1));
-    const differentCalendar = control.LocalDateTime.WithCalendar(CalendarSystem.Coptic).WithOffset(Offset.Zero);
+    const differentCalendar = control.LocalDateTime.WithCalendar(Coptic).WithOffset(Offset.Zero);
 
     // Negative offset means later instant
     const negativeOffset = control.LocalDateTime.WithOffset(Offset.FromHours(-1));

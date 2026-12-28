@@ -30,7 +30,7 @@ import { IsNodaError, type ArgumentException, type ArgumentOutOfRangeException }
 /** C# CalendarSystem.ForOrdinal((CalendarOrdinal) ordinal); skips the case for a calendar that isn't ported. */
 function forOrdinal(ordinal: number): CalendarSystem {
   if (!CalendarSystem.Ids.some(id => CalendarSystem.ForId(id).Ordinal === ordinal)) {
-    throw new UnsupportedValue(`Calendar ${CalendarOrdinal[ordinal] ?? ordinal} isn't supported by noda-js (only ISO, Gregorian, Julian and Coptic are ported)`);
+    throw new UnsupportedValue(`Calendar ${CalendarOrdinal[ordinal] ?? ordinal} isn't supported by noda-js (only ${CalendarSystem.Ids.join(", ")})`);
   }
   return CalendarSystem.ForOrdinal(ordinal);
 }

@@ -3,6 +3,8 @@
 // Use of this source code is governed by the Apache License 2.0,
 // as found in the LICENSE.txt file.
 
+import { GetCulturalMonthName, type ICalendarCustomMonthNames, type NodaFormatInfo } from "../internal.ts";
+import { PersianMonthNames } from "./PersianMonthNames.generated.ts";
 import { Preconditions, RegularYearMonthDayCalculator, YearMonthDay, NewNotImplementedException } from "../internal.ts";
 import { AstronomicalLeapYearBits } from "./PersianYearMonthDayCalculatorAstronomicalData.generated.ts";
 
@@ -42,7 +44,7 @@ function GenerateTotalDaysByMonth(): number[] {
  * read the subclasses before they're declared).
  * @internal
  */
-export abstract class PersianYearMonthDayCalculator extends RegularYearMonthDayCalculator {
+export abstract class PersianYearMonthDayCalculator extends RegularYearMonthDayCalculator implements ICalendarCustomMonthNames {
   static readonly MaxPersianYear = MaxPersianYear;
 
   /** C#: nested class `Simple`. */
@@ -122,6 +124,16 @@ export abstract class PersianYearMonthDayCalculator extends RegularYearMonthDayC
   override GetDaysInYear(year: number): number {
     return this.IsLeapYear(year) ? DaysPerLeapYear : DaysPerNonLeapYear;
   }
+
+  // #region ICalendarCustomMonthNames (noda-js)
+  GetMonthName(_year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean, genitive: boolean): string {
+    return GetCulturalMonthName(PersianMonthNames, month - 1, formatInfo, abbreviated, genitive);
+  }
+
+  GetDayOfNamedMonth(_year: number, _month: number, day: number): number {
+    return day;
+  }
+  // #endregion
 }
 
 // This is a long because we're notionally handling 33 bits. The top bit is

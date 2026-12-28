@@ -7,18 +7,21 @@ import 'dart:math' as math;
 
 import 'package:meta/meta.dart';
 
+import '../Globalization/NodaFormatInfo.dart';
 import '../Utility/Checked.dart';
 import '../Utility/SystemExceptions.dart';
 import '../YearMonthDay.dart';
 import 'HebrewMonthConverter.dart';
+import 'HebrewMonthNames.generated.dart';
 import 'HebrewMonthNumbering.generated.dart';
 import 'HebrewScripturalCalculator.dart';
+import 'ICalendarCustomMonthNames.dart';
 import 'YearMonthDayCalculator.dart';
 
 /// See [CalendarSystem.GetHebrewCalendar] for details. This is effectively
 /// an adapter around [HebrewScripturalCalculator].
 @internal
-final class HebrewYearMonthDayCalculator extends YearMonthDayCalculator {
+final class HebrewYearMonthDayCalculator extends YearMonthDayCalculator implements ICalendarCustomMonthNames {
   static const int _UnixEpochDayAtStartOfYear1 = -2092590;
   static const int _MonthsPerLeapCycle = 235;
   static const int _YearsPerLeapCycle = 19;
@@ -216,4 +219,21 @@ final class HebrewYearMonthDayCalculator extends YearMonthDayCalculator {
     }
     return lhs.Day.compareTo(rhs.Day);
   }
+
+  // noda_dart: ICalendarCustomMonthNames.
+  @override
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated, bool genitive) =>
+      GetCulturalMonthName(HebrewMonthNames, _GetMonthNameIndex(year, _CalendarToCivilMonth(year, month)), formatInfo,
+          abbreviated, genitive);
+
+  // The names are Tishri to Shevat, Adar I, Adar, Nisan to Elul, Adar II.
+  int _GetMonthNameIndex(int year, int civilMonth) {
+    if (!IsLeapYear(year)) {
+      return civilMonth < 6 ? civilMonth - 1 : civilMonth;
+    }
+    return civilMonth == 7 ? 13 : civilMonth - 1;
+  }
+
+  @override
+  int GetDayOfNamedMonth(int year, int month, int day) => day;
 }

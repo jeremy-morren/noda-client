@@ -3,6 +3,8 @@
 // Use of this source code is governed by the Apache License 2.0,
 // as found in the LICENSE.txt file.
 
+import { GetCulturalMonthName, type ICalendarCustomMonthNames, type NodaFormatInfo } from "../internal.ts";
+import { IslamicMonthNames } from "./IslamicMonthNames.generated.ts";
 import { Preconditions, RegularYearMonthDayCalculator, YearMonthDay, NewNotImplementedException } from "../internal.ts";
 // noda-js: the arrays as C#'s static constructor decodes them from GeneratedData.
 import { MonthLengths, YearLengths, YearStartDays } from "./UmAlQuraYearMonthDayCalculatorData.generated.ts";
@@ -34,7 +36,7 @@ const ComputedDaysAtStartOfYear1 = ComputedDaysAtStartOfMinYear + Math.trunc(((1
  * cheap as the current implementation only covers 183 years.
  * @internal
  */
-export class UmAlQuraYearMonthDayCalculator extends RegularYearMonthDayCalculator {
+export class UmAlQuraYearMonthDayCalculator extends RegularYearMonthDayCalculator implements ICalendarCustomMonthNames {
   private constructor() {
     super(ComputedMinYear, ComputedMaxYear, 12, AverageDaysPer10Years, ComputedDaysAtStartOfYear1);
   }
@@ -95,4 +97,14 @@ export class UmAlQuraYearMonthDayCalculator extends RegularYearMonthDayCalculato
   override IsLeapYear(year: number): boolean {
     return YearLengths[year - ComputedMinYear + 1] === 355;
   }
+
+  // #region ICalendarCustomMonthNames (noda-js)
+  GetMonthName(_year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean, genitive: boolean): string {
+    return GetCulturalMonthName(IslamicMonthNames, month - 1, formatInfo, abbreviated, genitive);
+  }
+
+  GetDayOfNamedMonth(_year: number, _month: number, day: number): number {
+    return day;
+  }
+  // #endregion
 }

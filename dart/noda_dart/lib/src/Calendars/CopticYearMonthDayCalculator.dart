@@ -5,10 +5,13 @@
 
 import 'package:meta/meta.dart';
 
+import '../Globalization/NodaFormatInfo.dart';
+import 'CopticMonthNames.generated.dart';
 import 'FixedMonthYearMonthDayCalculator.dart';
+import 'ICalendarCustomMonthNames.dart';
 
 @internal
-final class CopticYearMonthDayCalculator extends FixedMonthYearMonthDayCalculator {
+final class CopticYearMonthDayCalculator extends FixedMonthYearMonthDayCalculator implements ICalendarCustomMonthNames {
   CopticYearMonthDayCalculator.New() : super.NewMinYearMaxYearDaysAtStartOfYear1(1, 9715, -615558);
 
   @override
@@ -37,4 +40,12 @@ final class CopticYearMonthDayCalculator extends FixedMonthYearMonthDayCalculato
     // Adjust to account for difference between 1687-01-01 and 1686-04-23.
     return ret + (365 - 112);
   }
+
+  // noda_dart: ICalendarCustomMonthNames.
+  @override
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated, bool genitive) =>
+      GetCulturalMonthName(CopticMonthNames, month - 1, formatInfo, abbreviated, genitive);
+
+  @override
+  int GetDayOfNamedMonth(int year, int month, int day) => day;
 }
