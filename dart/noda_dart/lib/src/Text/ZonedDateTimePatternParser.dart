@@ -53,9 +53,9 @@ final class ZonedDateTimePatternParser implements IPatternParser<ZonedDateTime> 
     'u': SteppedPatternBuilder.HandlePaddedField<ZonedDateTime, _ZonedDateTimePatternParserZonedDateTimeParseBucket>
         (4, PatternFields.Year, -9998, 9999, (value) => value.Year, (bucket, value) => bucket.Date.Year = value),
     'M': DatePatternHelper.CreateMonthOfYearHandler<ZonedDateTime, _ZonedDateTimePatternParserZonedDateTimeParseBucket>
-        ((value) => value.Month, (bucket, value) => bucket.Date.MonthOfYearText = value, (bucket, value) => bucket.Date.MonthOfYearNumeric = value),
+        ((value) => value.Month, (bucket, value) => bucket.Date.MonthOfYearText = value, (bucket, value) => bucket.Date.MonthOfYearNumeric = value, (value) => value.Date),
     'd': DatePatternHelper.CreateDayHandler<ZonedDateTime, _ZonedDateTimePatternParserZonedDateTimeParseBucket>
-        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.Date.DayOfMonth = value, (bucket, value) => bucket.Date.DayOfWeek = value),
+        ((value) => value.Day, (value) => value.DayOfWeek.value, (bucket, value) => bucket.Date.DayOfMonth = value, (bucket, value) => bucket.Date.DayOfWeek = value, (value) => value.Date),
     '.': TimePatternHelper.CreatePeriodHandler<ZonedDateTime, _ZonedDateTimePatternParserZonedDateTimeParseBucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => bucket.Time.FractionalSeconds = value),
     ';': TimePatternHelper.CreateCommaDotHandler<ZonedDateTime, _ZonedDateTimePatternParserZonedDateTimeParseBucket>(9, (value) => value.NanosecondOfSecond, (bucket, value) => bucket.Time.FractionalSeconds = value),
     ':': (pattern, builder) => builder.AddLiteral(builder.FormatInfo.TimeSeparator, ParseResult.TimeSeparatorMismatch<ZonedDateTime>),

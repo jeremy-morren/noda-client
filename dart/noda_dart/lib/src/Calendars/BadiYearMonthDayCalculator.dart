@@ -8,17 +8,20 @@ import 'dart:math' as math;
 import 'package:meta/meta.dart';
 
 import '../CalendarSystem.dart';
+import '../Globalization/NodaFormatInfo.dart';
 import '../LocalDate.dart';
 import '../Utility/Preconditions.dart';
 import '../Utility/SystemExceptions.dart';
 import '../YearMonthDay.dart';
+import 'BadiMonthNames.generated.dart';
 // C#: YearInfoRaw = Convert.FromBase64String("..."). tools/ generates the decoded bytes.
 import 'BadiYearMonthDayCalculatorData.generated.dart';
+import 'ICalendarCustomMonthNames.dart';
 import 'YearMonthDayCalculator.dart';
 
 /// See [CalendarSystem.Badi] for details about the Badíʿ calendar.
 @internal
-final class BadiYearMonthDayCalculator extends YearMonthDayCalculator {
+final class BadiYearMonthDayCalculator extends YearMonthDayCalculator implements ICalendarCustomMonthNames {
   // named constants to avoid use of raw numbers in the code
   static const int _AverageDaysPer10Years = 3652; // Ideally 365.2425 per year...
   static const int _DaysInAyyamiHaInLeapYear = 5;
@@ -255,4 +258,13 @@ final class BadiYearMonthDayCalculator extends YearMonthDayCalculator {
     int daysInMonth = month == Month18 ? DaysInMonth + GetDaysInAyyamiHa(year) : DaysInMonth;
     Preconditions.CheckArgumentRange('day', day, 1, daysInMonth);
   }
+
+  // noda_dart: ICalendarCustomMonthNames.
+  @override
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated) =>
+      month == Month18 && day != null && day > DaysInMonth ? AyyamiHaName : BadiMonthNames[month - 1];
+
+  @override
+  int GetDayOfNamedMonth(int year, int month, int day) =>
+      month == Month18 && day > DaysInMonth ? day - DaysInMonth : day;
 }

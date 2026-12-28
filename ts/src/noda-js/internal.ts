@@ -52,6 +52,7 @@ export * from "./Calendars/GregorianYearMonthDayCalculator.ts";
 export * from "./Calendars/JulianYearMonthDayCalculator.ts";
 export * from "./Calendars/FixedMonthYearMonthDayCalculator.ts";
 export * from "./Calendars/CopticYearMonthDayCalculator.ts";
+export * from "./Calendars/ICalendarCustomMonthNames.ts";
 export * from "./Calendars/HebrewMonthConverter.ts";
 export * from "./Calendars/HebrewScripturalCalculator.ts";
 export * from "./Calendars/HebrewYearMonthDayCalculator.ts";
