@@ -10,6 +10,7 @@ import {
   LocalDate,
   LocalDatePattern,
 } from "../../src/noda-js/internal.ts";
+import { Coptic } from "../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../helpers/assertions.ts";
 import { port } from "../helpers/scenarios.ts";
 import { TestHelper } from "../helpers/TestHelper.ts";
@@ -157,8 +158,8 @@ port(fixture, {
       new LocalDate(2017, 11, 10, CalendarSystem.Gregorian));
 
     const other = new DateInterval(
-      new LocalDate(2017, 11, 6, CalendarSystem.Coptic),
-      new LocalDate(2017, 11, 10, CalendarSystem.Coptic));
+      new LocalDate(2017, 11, 6, Coptic),
+      new LocalDate(2017, 11, 10, Coptic));
 
     assertThrows("ArgumentException", () => value.Contains(other));
   },
@@ -180,8 +181,8 @@ port(fixture, {
       new LocalDate(2017, 11, 10, CalendarSystem.Gregorian));
 
     const other = new DateInterval(
-      new LocalDate(2017, 11, 6, CalendarSystem.Coptic),
-      new LocalDate(2017, 11, 10, CalendarSystem.Coptic));
+      new LocalDate(2017, 11, 6, Coptic),
+      new LocalDate(2017, 11, 10, Coptic));
 
     assertThrows("ArgumentException", () => value.Intersection(other));
   },
@@ -204,8 +205,8 @@ port(fixture, {
       new LocalDate(2017, 11, 10, CalendarSystem.Gregorian));
 
     const other = new DateInterval(
-      new LocalDate(2017, 11, 6, CalendarSystem.Coptic),
-      new LocalDate(2017, 11, 10, CalendarSystem.Coptic));
+      new LocalDate(2017, 11, 6, Coptic),
+      new LocalDate(2017, 11, 10, Coptic));
 
     assertThrows("ArgumentException", () => value.Union(other));
   },

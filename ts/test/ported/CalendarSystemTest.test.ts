@@ -13,6 +13,7 @@ import {
   Era,
   LocalDate,
 } from "../../src/noda-js/internal.ts";
+import { Coptic } from "../../src/noda-js/entries/calendars/coptic.ts";
 import { HebrewCivil } from "../../src/noda-js/entries/calendars/hebrew.ts";
 import { assertNodaEqual, assertThrows } from "../helpers/assertions.ts";
 import { UnsupportedValue } from "../helpers/decode.ts";
@@ -26,7 +27,7 @@ const SupportedIds: readonly string[] = [...CalendarSystem.Ids];
 /** Skips a scenario case whose calendar ID (from NodaTime's CalendarSystem.Ids) isn't ported. */
 function requireSupportedId(id: string): void {
   if (SupportedIds.indexOf(id) < 0) {
-    throw new UnsupportedValue(`Calendar ${id} isn't supported by noda-js (only ISO, Gregorian, Julian and Coptic are ported)`);
+    throw new UnsupportedValue(`Calendar ${id} isn't supported by noda-js (only ${CalendarSystem.Ids.join(", ")})`);
   }
 }
 
@@ -44,7 +45,7 @@ function validateProperties(calendar: CalendarSystem, daysSinceEpoch: number, ex
 // #endregion
 
 // #region CalendarSystemTest.Era.cs
-const CopticCalendar = CalendarSystem.Coptic;
+const CopticCalendar = Coptic;
 // #endregion
 
 // #region CalendarSystemTest.Validation.cs

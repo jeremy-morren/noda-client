@@ -5,6 +5,7 @@
 
 import { expect } from "vitest";
 import { CalendarSystem, InvalidPatternException, LocalDateTime, LocalDateTimePattern, type NodaCultureInfo } from "../../../src/noda-js/internal.ts";
+import { Coptic } from "../../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../../helpers/assertions.ts";
 import { port } from "../../helpers/scenarios.ts";
 import { fixture } from "../../scenarios/Text/LocalDateTimePatternTest.generated.ts";
@@ -46,9 +47,9 @@ port(
     }),
 
     WithCalendar() {
-      const pattern = LocalDateTimePattern.GeneralIso.WithCalendar(CalendarSystem.Coptic);
+      const pattern = LocalDateTimePattern.GeneralIso.WithCalendar(Coptic);
       const value = pattern.Parse("0284-08-29T12:34:56").Value;
-      assertNodaEqual(value, new LocalDateTime(284, 8, 29, 12, 34, 56, CalendarSystem.Coptic));
+      assertNodaEqual(value, new LocalDateTime(284, 8, 29, 12, 34, 56, Coptic));
     },
 
     ParseNull: () => assertParseNull(LocalDateTimePattern.ExtendedIso),

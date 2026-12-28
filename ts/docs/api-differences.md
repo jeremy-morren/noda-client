@@ -10,7 +10,7 @@ and JS protocol members are camelCase (`toString`, `toJSON`/`fromJSON`, `valueOf
 
 | Area | Instead |
 |---|---|
-| `CalendarSystem.HebrewCivil`, `HebrewScriptural`, `GetHebrewCalendar`, `GetIslamicCalendar`, `IslamicBcl`, `PersianSimple`, `PersianArithmetic`, `PersianAstronomical`, `UmAlQura`, `Badi` | Same names from `noda-js/calendars/hebrew` (`/islamic`, `/persian`, `/umalqura`, `/badi`, `/all`), for tree shaking. Importing one registers it for `CalendarSystem.ForId` / `Ids`; `ForId` of an unloaded one throws `NotSupportedException`. |
+| `CalendarSystem.Coptic`, `HebrewCivil`, `HebrewScriptural`, `GetHebrewCalendar`, `GetIslamicCalendar`, `IslamicBcl`, `PersianSimple`, `PersianArithmetic`, `PersianAstronomical`, `UmAlQura`, `Badi` | Same names from `noda-js/calendars/coptic` (`/hebrew`, `/islamic`, `/persian`, `/umalqura`, `/badi`, `/all`), for tree shaking. Importing one registers it for `CalendarSystem.ForId` / `Ids`; `ForId` of an unloaded one throws `NotSupportedException`. |
 | `DateTimeZoneProviders` | Import a provider: `tzdb` (`noda-js/tzdb/bundled`), `SystemDateTimeZoneProvider` (`noda-js/system`). |
 | `BclDateTimeZone` on Unix (`FromUnixAdjustmentRule`, `FixUnixTransitions`, `AreWindowsStyleRules`) | `TimeZoneInfo` data is read only on Windows; elsewhere `Intl` ([Timezones.md](Timezones.md)). |
 | BCL interop (`DateTime`, `DateTimeOffset`, `TimeSpan`, `DateOnly`, `TimeOnly`, `TimeProvider`, `Stopwatch`, `System.DayOfWeek`) | `Instant.FromJsDate(date)`, `instant.ToJsDate()` (millisecond precision). |

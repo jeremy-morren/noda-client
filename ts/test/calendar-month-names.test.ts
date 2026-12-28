@@ -5,6 +5,7 @@ import {
   LocalDate, LocalDatePattern, LocalDateTimePattern, LocalTime, NodaCultureInfo, Offset, OffsetDatePattern, OffsetDateTimePattern,
   YearMonth, YearMonthPattern, ZonedDateTimePattern, CalendarSystem,
 } from "../src/noda-js/index.ts";
+import { Coptic } from "../src/noda-js/entries/calendars/coptic.ts";
 import { Badi } from "../src/noda-js/entries/calendars/badi.ts";
 import { HebrewCivil, HebrewScriptural } from "../src/noda-js/entries/calendars/hebrew.ts";
 import { IslamicBcl } from "../src/noda-js/entries/calendars/islamic.ts";
@@ -79,7 +80,7 @@ describe("other calendars' month names", () => {
   ];
 
   it.each<[string, CalendarSystem, number, string[]]>([
-    ["Coptic", CalendarSystem.Coptic, 1740, [
+    ["Coptic", Coptic, 1740, [
       "Tout", "Baba", "Hator", "Kiahk", "Toba", "Amshir", "Baramhat", "Baramouda", "Bashans", "Paona", "Epep", "Mesra", "Nasie",
     ]],
     ["Islamic", IslamicBcl, 1445, islamic],
@@ -92,7 +93,7 @@ describe("other calendars' month names", () => {
   });
 
   it("the genitive beside a day", () => {
-    const date = new LocalDate(1740, 1, 2, CalendarSystem.Coptic);
+    const date = new LocalDate(1740, 1, 2, Coptic);
     expect(format(date, "MMMM uuuu", fiFI)).toBe("thoutkuu 1740");
     expect(format(date, "d MMMM uuuu", fiFI)).toBe("2 thoutkuuta 1740");
   });

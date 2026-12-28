@@ -31,14 +31,14 @@ fails: use `a.LessThan(b)` etc. or `CompareTo`), `[Symbol.iterator]`. Indexers a
 
 | Import | Contents |
 |---|---|
-| `noda-js` | The core types: `Instant`, `LocalDate`, `ZonedDateTime`, `Period`, patterns, `DateTimeZone`, the ISO, Gregorian, Julian and Coptic calendars, `SystemClock`, ... |
+| `noda-js` | The core types: `Instant`, `LocalDate`, `ZonedDateTime`, `Period`, patterns, `DateTimeZone`, the ISO, Gregorian and Julian calendars, `SystemClock`, ... |
 | `noda-js/tzdb/bundled` | `tzdb`: the bundled IANA time zone database (`DateTimeZoneProviders.Tzdb`) |
 | `noda-js/tzdb` | `TzdbDateTimeZoneSource`: load an NZD file at run time |
 | `noda-js/tzdb/compiler` | `CompileTzdb`, `CompileTzdbToNzd` (and `...Sync`): compile an IANA tzdata release at run time, from a URL, bytes, a `Blob` or a stream |
 | `noda-js/system` | `SystemDateTimeZoneProvider`: the host's time zones (`DateTimeZoneProviders.Bcl`): Windows' on Windows, `Intl`'s elsewhere ([docs](https://github.com/jeremy-morren/noda-client/blob/main/ts/docs/Timezones.md)) |
 | `noda-js/cultures` | Every culture as a named export (`enAU`, `esES`, ...). `NodaCultureInfo.CurrentCulture` picks the host's language among those used. |
 | `noda-js/cultures/all` | Registers every culture |
-| `noda-js/calendars/hebrew`, `/islamic`, `/persian`, `/umalqura`, `/badi`, `/all` | The other calendar systems, under NodaTime's `CalendarSystem` member names (`HebrewCivil`, `GetIslamicCalendar`, ...) |
+| `noda-js/calendars/coptic`, `/hebrew`, `/islamic`, `/persian`, `/umalqura`, `/badi`, `/all` | The other calendar systems, under NodaTime's `CalendarSystem` member names (`HebrewCivil`, `GetIslamicCalendar`, ...) |
 | `noda-js/testing` | `FakeClock` and test time zones (`NodaTime.Testing`) |
 | `noda-js/linq` | Comparers for [linq-to-typescript](https://github.com/arogozine/LinqToTypeScript) ([docs](https://github.com/jeremy-morren/noda-client/blob/main/ts/docs/linq.md)) |
 

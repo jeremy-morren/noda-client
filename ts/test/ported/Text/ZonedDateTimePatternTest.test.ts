@@ -22,6 +22,7 @@ import {
   type ZonedDateTime,
   type ZoneLocalMappingResolver,
 } from "../../../src/noda-js/internal.ts";
+import { Coptic } from "../../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../../helpers/assertions.ts";
 import { scenarioCulture, testStatics, testZones } from "../../helpers/decode.ts";
 import { port } from "../../helpers/scenarios.ts";
@@ -72,9 +73,9 @@ port(
     },
 
     WithCalendar() {
-      const pattern = ZonedDateTimePattern.CreateWithInvariantCulture("uuuu-MM-dd", TestProvider).WithCalendar(CalendarSystem.Coptic);
+      const pattern = ZonedDateTimePattern.CreateWithInvariantCulture("uuuu-MM-dd", TestProvider).WithCalendar(Coptic);
       const parsed = pattern.Parse("0284-08-29").Value;
-      assertNodaEqual(parsed.LocalDateTime, new LocalDateTime(284, 8, 29, 0, 0, CalendarSystem.Coptic));
+      assertNodaEqual(parsed.LocalDateTime, new LocalDateTime(284, 8, 29, 0, 0, Coptic));
     },
 
     WithPatternText() {

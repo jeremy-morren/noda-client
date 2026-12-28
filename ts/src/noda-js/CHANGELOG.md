@@ -10,6 +10,8 @@ under Unreleased as they're merged; releasing turns it into the version's sectio
   `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `Offset` and `YearMonth`.
 
 ### Changed
+- **Breaking:** `CalendarSystem.Coptic` is now `Coptic` from `noda-js/calendars/coptic`, like the other calendars, so bundles
+  only contain it if it's imported. `CalendarSystem.ForId("Coptic")` needs that import.
 - Coptic, Hebrew, Islamic, Um Al Qura, Persian and Badíʿ dates format with their calendar's month names (`Tout`,
   `Tishri`, `Muharram`, `Farvardin`, `Bahá`) instead of Gregorian ones. Numeric patterns and parsing are unchanged.
 

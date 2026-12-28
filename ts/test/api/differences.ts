@@ -15,6 +15,7 @@ export const notPorted: Readonly<Record<string, string>> = {
   BclConversions: "BCL interop",
   TypeConverterSettings: ".NET TypeConverters",
   "CalendarSystem.Badi": "exported by noda-js/calendars/badi instead (tree shaking)",
+  "CalendarSystem.Coptic": "exported by noda-js/calendars/coptic instead (tree shaking)",
   "CalendarSystem.HebrewCivil": "exported by noda-js/calendars/hebrew instead (tree shaking)",
   "CalendarSystem.HebrewScriptural": "exported by noda-js/calendars/hebrew instead (tree shaking)",
   "CalendarSystem.IslamicBcl": "exported by noda-js/calendars/islamic instead (tree shaking)",

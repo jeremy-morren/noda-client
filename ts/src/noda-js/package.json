@@ -75,6 +75,10 @@
       "types": "./dist/entries/calendars/all.d.ts",
       "default": "./dist/entries/calendars/all.js"
     },
+    "./calendars/coptic": {
+      "types": "./dist/entries/calendars/coptic.d.ts",
+      "default": "./dist/entries/calendars/coptic.js"
+    },
     "./calendars/hebrew": {
       "types": "./dist/entries/calendars/hebrew.d.ts",
       "default": "./dist/entries/calendars/hebrew.js"

@@ -5,7 +5,6 @@
 
 import {
   CalendarOrdinal,
-  CopticYearMonthDayCalculator,
   Era,
   GJEraCalculator,
   GregorianYearMonthDayCalculator,
@@ -20,7 +19,7 @@ import {
 } from "./internal.ts";
 import { NewInvalidOperationException, NewKeyNotFoundException, NewNotSupportedException, type ArgumentException, type ArgumentOutOfRangeException, type KeyNotFoundException, type NotSupportedException } from "./internal.ts";
 
-// noda-js: the Hebrew, Islamic, Persian, Um Al Qura and Badíʿ calendars are exported and registered by their entry
+// noda-js: the Coptic, Hebrew, Islamic, Persian, Um Al Qura and Badíʿ calendars are exported and registered by their entry
 // points (noda-js/calendars/*), so bundles only contain the calendars an app imports.
 
 // IDs and names are separated out (usually with the ID either being the same as the name,
@@ -32,9 +31,7 @@ const GregorianId = GregorianName;
 const IsoName = "ISO";
 const IsoId = IsoName;
 
-const CopticName = "Coptic";
-const CopticId = CopticName;
-
+// Not ported: CopticName, CopticId (noda-js/calendars/coptic)
 // Not ported: BadiName, BadiId (noda-js/calendars/badi)
 
 const JulianName = "Julian";
@@ -59,7 +56,6 @@ function GetIdToFactoryMap(): Map<string, () => CalendarSystem> {
   return (idToFactoryMap ??= new Map<string, () => CalendarSystem>([
     [IsoId, () => CalendarSystem.Iso],
     [GregorianId, () => CalendarSystem.Gregorian],
-    [CopticId, () => CalendarSystem.Coptic],
     [JulianId, () => CalendarSystem.Julian],
   ]));
 }
@@ -69,11 +65,11 @@ const RegisteredCalendars = new Map<string, CalendarSystem>();
 
 /**
  * The entry point that exports the calendar system with the given ID, if it's one of NodaTime's other calendar systems
- * (by the IDs' prefixes: "Hebrew ...", "Hijri ...", "Persian ...", "Um Al Qura" and "Badi").
+ * (by the IDs' prefixes: "Coptic", "Hebrew ...", "Hijri ...", "Persian ...", "Um Al Qura" and "Badi").
  */
 function EntryPointForId(id: string): string | null {
   const families: [prefix: string, entryPoint: string][] = [
-    ["Hebrew ", "hebrew"], ["Hijri ", "islamic"], ["Persian ", "persian"], ["Um Al Qura", "umalqura"], ["Badi", "badi"],
+    ["Coptic", "coptic"], ["Hebrew ", "hebrew"], ["Hijri ", "islamic"], ["Persian ", "persian"], ["Um Al Qura", "umalqura"], ["Badi", "badi"],
   ];
   for (const [prefix, entryPoint] of families) {
     if (id.lastIndexOf(prefix, 0) === 0) {
@@ -92,8 +88,8 @@ function EntryPointForId(id: string): string | null {
  * calendar anywhere that a calendar system is required but hasn't been explicitly specified.
  *
  * If you need to obtain a {@link CalendarSystem} instance, use one of the static properties or methods in this
- * class, such as the {@link Iso} property. (noda-js: the Hebrew, Islamic, Persian, Um Al Qura and Badíʿ calendar
- * systems are exported by their entry points, e.g. `GetHebrewCalendar` from noda-js/calendars/hebrew.)
+ * class, such as the {@link Iso} property. (noda-js: the Coptic, Hebrew, Islamic, Persian, Um Al Qura and Badíʿ
+ * calendar systems are exported by their entry points, e.g. `GetHebrewCalendar` from noda-js/calendars/hebrew.)
  *
  * Although this class is currently sealed (as of Noda Time 1.2), in the future this decision may
  * be reversed. In any case, there is no current intention for third-party developers to be able to implement
@@ -137,7 +133,7 @@ export class CalendarSystem {
    * supported until they're registered.
    */
   private static readonly KnownIds: readonly string[] = [
-    "Persian Simple", "Persian Arithmetic", "Persian Algorithmic", "Hebrew Civil", "Hebrew Scriptural", "Badi", "Um Al Qura",
+    "Persian Simple", "Persian Arithmetic", "Persian Algorithmic", "Hebrew Civil", "Hebrew Scriptural", "Badi", "Um Al Qura", "Coptic",
     "Hijri Civil-Indian", "Hijri Civil-Base15", "Hijri Civil-Base16", "Hijri Civil-HabashAlHasib",
     "Hijri Astronomical-Indian", "Hijri Astronomical-Base15", "Hijri Astronomical-Base16", "Hijri Astronomical-HabashAlHasib",
   ];
@@ -176,7 +172,7 @@ export class CalendarSystem {
 
   /**
    * Returns the IDs of all calendar systems available within Noda Time. The order of the keys is not guaranteed.
-   * (noda-js: ISO, Gregorian, Julian, Coptic, and those of the imported calendar entry points.)
+   * (noda-js: ISO, Gregorian, Julian, and those of the imported calendar entry points.)
    */
   static get Ids(): readonly string[] {
     return [...GetIdToFactoryMap().keys(), ...RegisteredCalendars.keys()];
@@ -249,7 +245,7 @@ export class CalendarSystem {
    * |---|---|
    * | ISO | {@link CalendarSystem.Iso} |
    * | Gregorian | {@link CalendarSystem.Gregorian} |
-   * | Coptic | {@link CalendarSystem.Coptic} |
+   * | Coptic | `Coptic` (noda-js/calendars/coptic) |
    * | Badi | `Badi` (noda-js/calendars/badi) |
    * | Julian | {@link CalendarSystem.Julian} |
    * | Hijri Civil-Indian | `GetIslamicCalendar(IslamicLeapYearPattern.Indian, IslamicEpoch.Civil)` (noda-js/calendars/islamic) |
@@ -572,27 +568,7 @@ export class CalendarSystem {
     return GregorianJulianCalendars.Julian;
   }
 
-  /**
-   * Returns a Coptic calendar system, which defines every fourth year as
-   * leap, much like the Julian calendar. The year is broken down into 12 months,
-   * each 30 days in length. An extra period at the end of the year is either 5
-   * or 6 days in length. In this implementation, it is considered a 13th month.
-   *
-   * Year 1 in the Coptic calendar began on August 29, 284 CE (Julian), thus
-   * Coptic years do not begin at the same time as Julian years. This calendar
-   * is not proleptic, as it does not allow dates before the first Coptic year.
-   *
-   * This implementation defines a day as midnight to midnight exactly as per
-   * the ISO calendar. Some references indicate that a Coptic day starts at
-   * sunset on the previous ISO day, but this has not been confirmed and is not
-   * implemented.
-   *
-   * The same reference may be returned by several calls as the object is immutable and thread-safe.
-   */
-  static get Coptic(): CalendarSystem {
-    return MiscellaneousCalendars.Coptic;
-  }
-
+  // Not ported: Coptic (noda-js/calendars/coptic)
   // Not ported: IslamicBcl (noda-js/calendars/islamic)
   // Not ported: PersianSimple, PersianArithmetic, PersianAstronomical (noda-js/calendars/persian)
   // Not ported: HebrewCivil, HebrewScriptural (noda-js/calendars/hebrew)
@@ -609,7 +585,6 @@ export class CalendarSystem {
       case CalendarOrdinal.Iso: return CalendarSystem.Iso;
       case CalendarOrdinal.Gregorian: return CalendarSystem.Gregorian;
       case CalendarOrdinal.Julian: return CalendarSystem.Julian;
-      case CalendarOrdinal.Coptic: return CalendarSystem.Coptic;
       // noda-js: the other calendar systems are registered by their entry points.
       default: {
         for (const calendar of RegisteredCalendars.values()) {
@@ -623,14 +598,7 @@ export class CalendarSystem {
   }
 
   // "Holder" classes for lazy initialization of calendar systems
-  // Not ported: PersianCalendars, IslamicCalendars, HebrewCalendars, and MiscellaneousCalendars' UmAlQura and Badi
-  // (the calendar entry points)
-
-  /** C#: the MiscellaneousCalendars holder's Coptic property initializer. @internal */
-  static CreateCoptic(): CalendarSystem {
-    return CalendarSystem.NewOrdinalIdNameYearMonthDayCalculatorSingleEra(CalendarOrdinal.Coptic, CopticId, CopticName,
-      CopticYearMonthDayCalculator.New(), Era.AnnoMartyrum);
-  }
+  // Not ported: PersianCalendars, IslamicCalendars, HebrewCalendars and MiscellaneousCalendars (the calendar entry points)
 
   /** C#: the GregorianJulianCalendars holder's static constructor. @internal */
   static CreateGregorianJulianCalendars(): { readonly Gregorian: CalendarSystem; readonly Julian: CalendarSystem } {
@@ -644,13 +612,6 @@ export class CalendarSystem {
 
 // C#: private static class GregorianJulianCalendars, initialized on first use.
 let gregorianJulianCalendars: { readonly Gregorian: CalendarSystem; readonly Julian: CalendarSystem } | undefined;
-// C#: private static class MiscellaneousCalendars ("odds and ends"), initialized on first use.
-let coptic: CalendarSystem | undefined;
-const MiscellaneousCalendars = {
-  get Coptic(): CalendarSystem {
-    return (coptic ??= CalendarSystem.CreateCoptic());
-  },
-};
 
 const GregorianJulianCalendars = {
   get Gregorian(): CalendarSystem {

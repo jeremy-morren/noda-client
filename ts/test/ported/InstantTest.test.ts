@@ -25,6 +25,7 @@ import {
   TickArithmetic,
   type Int64Value,
 } from "../../src/noda-js/internal.ts";
+import { Coptic } from "../../src/noda-js/entries/calendars/coptic.ts";
 import { GetIslamicCalendar } from "../../src/noda-js/entries/calendars/islamic.ts";
 import { tzdb } from "../../src/noda-js/entries/tzdb-bundled.ts";
 import { assertNodaEqual, assertThrows } from "../helpers/assertions.ts";
@@ -182,7 +183,7 @@ port(fixture, {
   },
 
   InZoneWithCalendar() {
-    const copticCalendar = CalendarSystem.Coptic;
+    const copticCalendar = Coptic;
     const london = tzdb.Get("Europe/London");
     const viaInstant = Instant.FromUtc(2004, 6, 9, 11, 10).InZone(london, copticCalendar);
 

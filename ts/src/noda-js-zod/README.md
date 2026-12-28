@@ -61,8 +61,9 @@ calendar (the original is unchanged):
 
 ```ts
 import { CalendarSystem } from "noda-js";
+import { Coptic } from "noda-js/calendars/coptic";
 
-const CopticDate = NodaZ.LocalDate.WithCalendar(CalendarSystem.Coptic); // create once, reuse
+const CopticDate = NodaZ.LocalDate.WithCalendar(Coptic); // create once, reuse
 CopticDate.parse("1740-06-21");                       // 1740-06-21 in the Coptic calendar (29 February 2024)
 NodaZ.LocalDate.parse("1740-06-21").Calendar;         // CalendarSystem.Iso: NodaZ.LocalDate is unchanged
 NodaZ.ZonedDateTime(tzdb).WithCalendar(CalendarSystem.Julian);

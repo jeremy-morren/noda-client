@@ -24,6 +24,7 @@ import {
   YearMonth,
   YearMonthPattern,
 } from "../../src/noda-js/internal.ts";
+import { Coptic } from "../../src/noda-js/entries/calendars/coptic.ts";
 import { GetIslamicCalendar } from "../../src/noda-js/entries/calendars/islamic.ts";
 import { assertNodaEqual, assertThrows } from "../helpers/assertions.ts";
 import { port } from "../helpers/scenarios.ts";
@@ -173,7 +174,7 @@ port(fixture, {
   },
 
   BetweenLocalDates_DifferentCalendarSystems_Throws() {
-    const start = new LocalDate(2017, 11, 1, CalendarSystem.Coptic);
+    const start = new LocalDate(2017, 11, 1, Coptic);
     const end = new LocalDate(2017, 11, 5, CalendarSystem.Gregorian);
     assertThrows("ArgumentException", () => Period.Between(start, end));
   },
@@ -879,7 +880,7 @@ port(fixture, {
   },
 
   BetweenYearMonth_DifferentCalendarSystems_Throws() {
-    const start = new YearMonth(2017, 11, CalendarSystem.Coptic);
+    const start = new YearMonth(2017, 11, Coptic);
     const end = new YearMonth(2017, 11, CalendarSystem.Gregorian);
     assertThrows("ArgumentException", () => Period.Between(start, end));
   },

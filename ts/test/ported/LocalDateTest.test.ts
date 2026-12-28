@@ -23,6 +23,7 @@ import {
   OffsetDate,
   Period,
 } from "../../src/noda-js/internal.ts";
+import { Coptic } from "../../src/noda-js/entries/calendars/coptic.ts";
 import { PersianSimple } from "../../src/noda-js/entries/calendars/persian.ts";
 import { GetIslamicCalendar } from "../../src/noda-js/entries/calendars/islamic.ts";
 import { assertNodaEqual, assertThrows } from "../helpers/assertions.ts";
@@ -342,7 +343,7 @@ port(fixture, {
   },
 
   Constructor_WithYearOfEra_NonIsoCalendar() {
-    const calendar = CalendarSystem.Coptic;
+    const calendar = Coptic;
     const absolute = new LocalDate(50, 6, 19, calendar);
     const withEra = new LocalDate(Era.AnnoMartyrum, 50, 6, 19, calendar);
     assertNodaEqual(withEra, absolute);

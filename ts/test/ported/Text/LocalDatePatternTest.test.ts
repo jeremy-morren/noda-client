@@ -5,6 +5,7 @@
 
 import { expect } from "vitest";
 import { CalendarSystem, LocalDate, LocalDatePattern } from "../../../src/noda-js/internal.ts";
+import { Coptic } from "../../../src/noda-js/entries/calendars/coptic.ts";
 import { assertNodaEqual, assertThrows } from "../../helpers/assertions.ts";
 import { port } from "../../helpers/scenarios.ts";
 import { fixture } from "../../scenarios/Text/LocalDatePatternTest.generated.ts";
@@ -25,9 +26,9 @@ port(
     }),
 
     WithCalendar() {
-      const pattern = LocalDatePattern.Iso.WithCalendar(CalendarSystem.Coptic);
+      const pattern = LocalDatePattern.Iso.WithCalendar(Coptic);
       const value = pattern.Parse("0284-08-29").Value;
-      assertNodaEqual(value, new LocalDate(284, 8, 29, CalendarSystem.Coptic));
+      assertNodaEqual(value, new LocalDate(284, 8, 29, Coptic));
     },
 
     ParseNull: () => assertParseNull(LocalDatePattern.Iso),
