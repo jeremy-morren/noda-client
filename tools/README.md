@@ -1,6 +1,7 @@
 # .NET Tools
 
-Built with the exact .NET SDK (and runtime) in `global.json`.
+Built with the latest .NET SDK (and its runtime) of `global.json`'s major version. CI installs the newest, so its
+patches reach the generated files; a new major version also needs `TargetFramework` changed.
 
 - `NodaJs.Package`: reproducible release archives (`zip`, `tar-gzip`) for `ts/scripts/build/build-module.ts`.
 - `NodaJs.Tools`: generates `*.generated.ts` and `*.generated.dart` for both ports from .NET and NodaTime. Don't edit

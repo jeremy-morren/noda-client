@@ -18,8 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="$(NodaTimeRoot)src/NodaTime/NodaTime.csproj" />
     <ProjectReference Include="$(NodaTimeRoot)src/NodaTime.TzdbCompiler/NodaTime.TzdbCompiler.csproj" />
-    <ProjectReference Include="$(NodaTimeRoot)src/NodaTime.Test/NodaTime.Test.csproj" 
-                      SetTargetFramework="TargetFramework=$(TargetFramework)" />
+    <ProjectReference Include="$(NodaTimeRoot)src/NodaTime.Test/NodaTime.Test.csproj" />
     <ProjectReference Include="$(NodaTimeRoot)src/NodaTime.TzdbCompiler.Test/NodaTime.TzdbCompiler.Test.csproj" />
   </ItemGroup>
 
