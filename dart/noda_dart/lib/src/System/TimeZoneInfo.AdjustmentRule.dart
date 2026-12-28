@@ -51,9 +51,6 @@ final class TimeZoneInfoAdjustmentRule {
   int get BaseUtcOffsetDelta => _baseUtcOffsetDelta;
 
   @internal
-  bool get NoDaylightTransitions => false;
-
-  @internal
   bool get HasDaylightSaving {
     return DaylightDelta != 0 ||
         (!DaylightTransitionStart.Equals(TimeZoneInfoTransitionTime.Default) &&
@@ -91,30 +88,6 @@ final class TimeZoneInfoAdjustmentRule {
     (daylightDelta, baseUtcOffsetDelta) = _AdjustDaylightDeltaToExpectedRange(daylightDelta, baseUtcOffsetDelta);
     return TimeZoneInfoAdjustmentRule._(
         dateStart, dateEnd, daylightDelta, daylightTransitionStart, daylightTransitionEnd, baseUtcOffsetDelta);
-  }
-
-  //
-  // When Windows sets the daylight transition start Jan 1st at 12:00 AM, it means the year starts with the daylight saving on.
-  // We have to special case this value and not adjust it when checking if any date is in the daylight saving period.
-  //
-  @internal
-  bool IsStartDateMarkerForBeginningOfYear() {
-    return !NoDaylightTransitions &&
-        DaylightTransitionStart.Month == 1 &&
-        DaylightTransitionStart.Day == 1 &&
-        DaylightTransitionStart.TimeOfDay.TimeOfDay < TimeSpanTicks.PerSecond; // < 12:00:01 AM
-  }
-
-  //
-  // When Windows sets the daylight transition end Jan 1st at 12:00 AM, it means the year ends with the daylight saving on.
-  // We have to special case this value and not adjust it when checking if any date is in the daylight saving period.
-  //
-  @internal
-  bool IsEndDateMarkerForEndOfYear() {
-    return !NoDaylightTransitions &&
-        DaylightTransitionEnd.Month == 1 &&
-        DaylightTransitionEnd.Day == 1 &&
-        DaylightTransitionEnd.TimeOfDay.TimeOfDay < TimeSpanTicks.PerSecond; // < 12:00:01 AM
   }
 
   static void _ValidateAdjustmentRule(

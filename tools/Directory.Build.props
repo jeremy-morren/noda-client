@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <!-- Exactly the runtime the SDK ships with (Directory.Build.targets), not whichever is installed. -->
     <RollForward>Disable</RollForward>
     <Nullable>enable</Nullable>

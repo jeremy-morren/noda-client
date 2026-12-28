@@ -155,6 +155,29 @@ void main() {
       Assert.AreEqual(expectedSummer, summerInterval);
     },
 
+    // In .NET 11+, GetUtcOffset and IsDaylightSavingTime can be inconsistent with the rest of a rule at the
+    // rule's start date (e.g. DateTime.MinValue, or 2018-01-01 in Turks and Caicos), so we can't use them to
+    // work out the standard offset of a rule.
+    'RuleStartingInDaylightSavingTime': (args) {
+      var rule = TimeZoneInfoAdjustmentRule.CreateAdjustmentRule(
+          DateTime.MinValue, DateTime.Create(9999, 12, 31), _FromHours(1),
+          TimeZoneInfoTransitionTime.CreateFixedDateRule(DateTime.Create(1, 1, 1, 2, 0, 0), 10, 1),
+          TimeZoneInfoTransitionTime.CreateFixedDateRule(DateTime.Create(1, 1, 1, 3, 0, 0), 4, 1));
+      var bclZone =
+          TimeZoneInfo.CreateCustomTimeZone('Southern', _FromHours(10), 'Display', 'Standard', 'Daylight', [rule]);
+      var nodaZone = SystemDateTimeZone.FromTimeZoneInfo(bclZone);
+      var winterInterval = nodaZone.GetZoneInterval(Instant.FromUtc(2017, 6, 1, 0, 0));
+      var summerInterval = nodaZone.GetZoneInterval(Instant.FromUtc(2017, 12, 1, 0, 0));
+
+      var expectedWinter = ZoneInterval('Standard', Instant.FromUtc(2017, 3, 31, 16, 0),
+          Instant.FromUtc(2017, 9, 30, 16, 0), Offset.FromHours(10), Offset.Zero);
+      var expectedSummer = ZoneInterval('Daylight', Instant.FromUtc(2017, 9, 30, 16, 0),
+          Instant.FromUtc(2018, 3, 31, 16, 0), Offset.FromHours(11), Offset.FromHours(1));
+
+      Assert.AreEqual(expectedWinter, winterInterval);
+      Assert.AreEqual(expectedSummer, summerInterval);
+    },
+
     // See https://github.com/nodatime/nodatime/issues/1524 for the background
     // It would be nice to test earlier dates (e.g. 1967 and 1998) where transitions
     // actually occurred on the first of the "next month", but the Windows database has very different

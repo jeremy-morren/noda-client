@@ -106,9 +106,6 @@ final class DateTime {
   /// The ticks within the millisecond, [0, 10000).
   int get SubMillisecondTicks => TickOfDay % TimeSpanTicks.PerMillisecond;
 
-  /// System.DayOfWeek: 0 (Sunday) to 6 (Saturday). 0001-01-01 was a Monday.
-  int get DayOfWeek => (Days + 1) % 7;
-
   /// dateTime + timeSpan, or AddTicks; throws [RangeError] (ArgumentOutOfRangeException) outside [MinValue, MaxValue].
   DateTime AddTicks(int ticks) {
     final total = TickOfDay + ticks;
@@ -127,17 +124,6 @@ final class DateTime {
 
   DateTime AddDays(int days) {
     return AddTicks(days * TimeSpanTicks.PerDay);
-  }
-
-  /// DateTime.AddYears: the same month and day (the 28th for 29 February in a common year), and time of day.
-  DateTime AddYears(int years) {
-    final (Year, Month, Day) = _GetDatePart();
-    final year = Year + years;
-    if (year < 1 || year > 9999) {
-      throw RangeError.value(years, 'years', 'The added or subtracted value results in an un-representable DateTime.');
-    }
-    final day = Day < DateTime.DaysInMonth(year, Month) ? Day : DateTime.DaysInMonth(year, Month);
-    return DateTime._(_DateToDays(year, Month, day), TickOfDay);
   }
 
   /// Compares two values: negative, zero or positive.
