@@ -13,7 +13,11 @@ permissions:
 
 jobs:
   export:
-    runs-on: ubuntu-latest
+    # Windows, as the committed files: .NET's ShortestDayNames differ on Linux (tools/README.md).
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
