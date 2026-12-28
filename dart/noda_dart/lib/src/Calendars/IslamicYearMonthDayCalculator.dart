@@ -5,13 +5,16 @@
 
 import 'package:meta/meta.dart';
 
+import '../Globalization/NodaFormatInfo.dart';
 import '../YearMonthDay.dart';
+import 'ICalendarCustomMonthNames.dart';
 import 'IslamicEpoch.generated.dart';
 import 'IslamicLeapYearPattern.generated.dart';
+import 'IslamicMonthNames.generated.dart';
 import 'RegularYearMonthDayCalculator.dart';
 
 @internal
-final class IslamicYearMonthDayCalculator extends RegularYearMonthDayCalculator {
+final class IslamicYearMonthDayCalculator extends RegularYearMonthDayCalculator implements ICalendarCustomMonthNames {
   /// Days in a pair of months, in days.
   static const int _MonthPairLength = 59;
 
@@ -152,4 +155,12 @@ final class IslamicYearMonthDayCalculator extends RegularYearMonthDayCalculator 
         IslamicEpoch.Civil => _DaysAtCivilEpoch,
         _ => throw RangeError.value(epoch.value, 'epoch', 'Specified argument was out of the range of valid values.')
       };
+
+  // noda_dart: ICalendarCustomMonthNames.
+  @override
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated, bool genitive) =>
+      GetCulturalMonthName(IslamicMonthNames, month - 1, formatInfo, abbreviated, genitive);
+
+  @override
+  int GetDayOfNamedMonth(int year, int month, int day) => day;
 }

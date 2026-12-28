@@ -11,6 +11,7 @@ import {
   YearMonthDayCalculator,
 } from "../internal.ts";
 import type { CalendarSystem, ICalendarCustomMonthNames, NodaFormatInfo } from "../internal.ts";
+import { GetCulturalMonthName } from "../internal.ts";
 import { HebrewMonthNames } from "./HebrewMonthNames.generated.ts";
 import { NewOverflowException } from "../internal.ts";
 
@@ -233,12 +234,16 @@ export class HebrewYearMonthDayCalculator extends YearMonthDayCalculator impleme
   }
 
   // #region ICalendarCustomMonthNames (noda-js)
-  GetMonthName(year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean): string {
-    const names = HebrewMonthNames.find((n) => n.Cultures.indexOf(formatInfo.CultureInfo.Name) >= 0) ?? HebrewMonthNames[0]!;
-    const civilMonth = this.CalendarToCivilMonth(year, month);
-    // The names are a leap year's (Adar I and II at 6 and 7), then an ordinary year's Adar.
-    const index = this.IsLeapYear(year) || civilMonth < 6 ? civilMonth - 1 : civilMonth === 6 ? 13 : civilMonth;
-    return (abbreviated ? names.ShortNames : names.LongNames)[index]!;
+  GetMonthName(year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean, genitive: boolean): string {
+    return GetCulturalMonthName(HebrewMonthNames, this.GetMonthNameIndex(year, this.CalendarToCivilMonth(year, month)), formatInfo, abbreviated, genitive);
+  }
+
+  // The names are Tishri to Shevat, Adar I, Adar, Nisan to Elul, Adar II.
+  private GetMonthNameIndex(year: number, civilMonth: number): number {
+    if (!this.IsLeapYear(year)) {
+      return civilMonth < 6 ? civilMonth - 1 : civilMonth;
+    }
+    return civilMonth === 7 ? 13 : civilMonth - 1;
   }
 
   GetDayOfNamedMonth(_year: number, _month: number, day: number): number {

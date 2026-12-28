@@ -268,7 +268,7 @@ export class BadiYearMonthDayCalculator extends YearMonthDayCalculator implement
   }
 
   // #region ICalendarCustomMonthNames (noda-js)
-  GetMonthName(_year: number, month: number, day: number | null, _formatInfo: NodaFormatInfo, _abbreviated: boolean): string {
+  GetMonthName(_year: number, month: number, day: number | null, _formatInfo: NodaFormatInfo, _abbreviated: boolean, _genitive: boolean): string {
     return month === Month18 && day !== null && day > DaysInMonth ? AyyamiHaName : BadiMonthNames[month - 1]!;
   }
 

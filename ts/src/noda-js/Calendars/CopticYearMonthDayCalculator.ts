@@ -3,10 +3,12 @@
 // Use of this source code is governed by the Apache License 2.0,
 // as found in the LICENSE.txt file.
 
+import { GetCulturalMonthName, type ICalendarCustomMonthNames, type NodaFormatInfo } from "../internal.ts";
+import { CopticMonthNames } from "./CopticMonthNames.generated.ts";
 import { FixedMonthYearMonthDayCalculator } from "../internal.ts";
 
 /** @internal */
-export class CopticYearMonthDayCalculator extends FixedMonthYearMonthDayCalculator {
+export class CopticYearMonthDayCalculator extends FixedMonthYearMonthDayCalculator implements ICalendarCustomMonthNames {
   private constructor() {
     super(1, 9715, -615558);
   }
@@ -40,4 +42,14 @@ export class CopticYearMonthDayCalculator extends FixedMonthYearMonthDayCalculat
     // Adjust to account for difference between 1687-01-01 and 1686-04-23.
     return ret + (365 - 112);
   }
+
+  // #region ICalendarCustomMonthNames (noda-js)
+  GetMonthName(_year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean, genitive: boolean): string {
+    return GetCulturalMonthName(CopticMonthNames, month - 1, formatInfo, abbreviated, genitive);
+  }
+
+  GetDayOfNamedMonth(_year: number, _month: number, day: number): number {
+    return day;
+  }
+  // #endregion
 }

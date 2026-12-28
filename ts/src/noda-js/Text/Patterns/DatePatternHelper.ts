@@ -220,7 +220,7 @@ class MonthFormatActionHolder<TResult> implements SteppedPatternBuilderIPostPatt
       const date = dateGetter === null ? null : dateGetter(value);
       const calculator = date?.Calendar.YearMonthDayCalculator;
       if (date !== null && calculator !== undefined && IsCalendarCustomMonthNames(calculator)) {
-        sb.Append(calculator.GetMonthName(date.Year, date.Month, this._wholeMonth ? null : date.Day, this._formatInfo, this._count === 3));
+        sb.Append(calculator.GetMonthName(date.Year, date.Month, this._wholeMonth ? null : date.Day, this._formatInfo, this._count === 3, genitive));
         return;
       }
       sb.Append(textValues[getter(value)]!);

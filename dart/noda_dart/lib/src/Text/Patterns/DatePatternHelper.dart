@@ -203,7 +203,7 @@ final class _MonthFormatActionHolder<TResult, TBucket extends ParseBucket<TResul
       var calculator = date?.Calendar.YearMonthDayCalculator;
       if (date != null && calculator is ICalendarCustomMonthNames) {
         sb.write((calculator as ICalendarCustomMonthNames)
-            .GetMonthName(date.Year, date.Month, _wholeMonth ? null : date.Day, _formatInfo, _count == 3));
+            .GetMonthName(date.Year, date.Month, _wholeMonth ? null : date.Day, _formatInfo, _count == 3, genitive));
         return;
       }
       sb.write(textValues[_getter(value)]);

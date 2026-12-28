@@ -222,17 +222,16 @@ final class HebrewYearMonthDayCalculator extends YearMonthDayCalculator implemen
 
   // noda_dart: ICalendarCustomMonthNames.
   @override
-  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated) {
-    var names = HebrewMonthNames.firstWhere((n) => n.Cultures.contains(formatInfo.CultureInfo.Name),
-        orElse: () => HebrewMonthNames.first);
-    int civilMonth = _CalendarToCivilMonth(year, month);
-    // The names are a leap year's (Adar I and II at 6 and 7), then an ordinary year's Adar.
-    int index = IsLeapYear(year) || civilMonth < 6
-        ? civilMonth - 1
-        : civilMonth == 6
-            ? 13
-            : civilMonth;
-    return (abbreviated ? names.ShortNames : names.LongNames)[index];
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated, bool genitive) =>
+      GetCulturalMonthName(HebrewMonthNames, _GetMonthNameIndex(year, _CalendarToCivilMonth(year, month)), formatInfo,
+          abbreviated, genitive);
+
+  // The names are Tishri to Shevat, Adar I, Adar, Nisan to Elul, Adar II.
+  int _GetMonthNameIndex(int year, int civilMonth) {
+    if (!IsLeapYear(year)) {
+      return civilMonth < 6 ? civilMonth - 1 : civilMonth;
+    }
+    return civilMonth == 7 ? 13 : civilMonth - 1;
   }
 
   @override

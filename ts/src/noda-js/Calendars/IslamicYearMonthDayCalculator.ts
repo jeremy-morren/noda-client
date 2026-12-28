@@ -3,6 +3,8 @@
 // Use of this source code is governed by the Apache License 2.0,
 // as found in the LICENSE.txt file.
 
+import { GetCulturalMonthName, type ICalendarCustomMonthNames, type NodaFormatInfo } from "../internal.ts";
+import { IslamicMonthNames } from "./IslamicMonthNames.generated.ts";
 import {
   IslamicEpoch,
   IslamicLeapYearPattern,
@@ -60,7 +62,7 @@ function GenerateTotalDaysByMonth(): number[] {
 }
 
 /** @internal */
-export class IslamicYearMonthDayCalculator extends RegularYearMonthDayCalculator {
+export class IslamicYearMonthDayCalculator extends RegularYearMonthDayCalculator implements ICalendarCustomMonthNames {
   /** The pattern of leap years within a cycle, one bit per year, for this calendar. */
   private readonly _leapYearPatternBits: number;
 
@@ -141,6 +143,16 @@ export class IslamicYearMonthDayCalculator extends RegularYearMonthDayCalculator
     }
     return days;
   }
+
+  // #region ICalendarCustomMonthNames (noda-js)
+  GetMonthName(_year: number, month: number, _day: number | null, formatInfo: NodaFormatInfo, abbreviated: boolean, genitive: boolean): string {
+    return GetCulturalMonthName(IslamicMonthNames, month - 1, formatInfo, abbreviated, genitive);
+  }
+
+  GetDayOfNamedMonth(_year: number, _month: number, day: number): number {
+    return day;
+  }
+  // #endregion
 }
 
 /**

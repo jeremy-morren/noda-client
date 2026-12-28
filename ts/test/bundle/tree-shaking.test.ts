@@ -34,7 +34,7 @@ async function bundleWithInputs(source: string): Promise<{ code: string; inputs:
 const calendarFiles: Record<string, string[]> = {
   hebrew: ["HebrewMonthConverter.ts", "HebrewScripturalCalculator.ts", "HebrewYearMonthDayCalculator.ts", "HebrewMonthNames.generated.ts"],
   islamic: ["IslamicYearMonthDayCalculator.ts"],
-  persian: ["PersianYearMonthDayCalculator.ts", "PersianYearMonthDayCalculatorAstronomicalData.generated.ts"],
+  persian: ["PersianYearMonthDayCalculator.ts", "PersianYearMonthDayCalculatorAstronomicalData.generated.ts", "PersianMonthNames.generated.ts"],
   umalqura: ["UmAlQuraYearMonthDayCalculator.ts", "UmAlQuraYearMonthDayCalculatorData.generated.ts"],
   badi: ["BadiYearMonthDayCalculator.ts", "BadiYearMonthDayCalculatorData.generated.ts", "BadiMonthNames.generated.ts"],
 };

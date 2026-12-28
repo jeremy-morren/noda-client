@@ -49,7 +49,7 @@ This product includes data from the following sources:
   bundled NZD data), and culture data obtained through .NET's ICU-based
   globalization (src/noda-js/Cultures/*.generated.ts,
   src/noda-js/Globalization/InvariantCultureData.generated.ts,
-  src/noda-js/Calendars/HebrewMonthNames.generated.ts). This data is
+  src/noda-js/Calendars/*MonthNames.generated.ts). This data is
   Copyright (c) Unicode, Inc. and distributed under the Unicode License v3:
 
     UNICODE LICENSE V3

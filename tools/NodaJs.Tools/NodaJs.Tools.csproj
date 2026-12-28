@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!-- LibraryImport's generated code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- The test projects' Microsoft.Testing.Platform would add an entry point (CS7022). -->
     <GenerateTestingPlatformEntryPoint>false</GenerateTestingPlatformEntryPoint>
   </PropertyGroup>

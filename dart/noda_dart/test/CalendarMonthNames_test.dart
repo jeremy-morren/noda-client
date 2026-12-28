@@ -1,5 +1,4 @@
-// noda_dart: new code. ICalendarCustomMonthNames: the Hebrew and Badíʿ calendars format with their own month names
-// (NodaTime doesn't).
+// noda_dart: new code. ICalendarCustomMonthNames: calendars format with their own month names (NodaTime's are Gregorian).
 
 import 'package:noda_dart/cultures.dart';
 import 'package:noda_dart/noda_dart.dart';
@@ -75,6 +74,33 @@ void main() {
     });
   });
 
+  group("other calendars' month names", () {
+    const islamic = [
+      'Muharram', 'Safar', 'Rabiʻ I', 'Rabiʻ II', 'Jumada I', 'Jumada II', //
+      'Rajab', 'Shaʻban', 'Ramadan', 'Shawwal', 'Dhuʻl-Qiʻdah', 'Dhuʻl-Hijjah',
+    ];
+    const coptic = [
+      'Tout', 'Baba', 'Hator', 'Kiahk', 'Toba', 'Amshir', 'Baramhat', 'Baramouda', 'Bashans', 'Paona', 'Epep', 'Mesra', 'Nasie', //
+    ];
+    const persian = [
+      'Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand', //
+    ];
+
+    test('Coptic', () => expect(monthNames(CalendarSystem.Coptic, 1740), coptic));
+    test('Islamic', () => expect(monthNames(CalendarSystem.IslamicBcl, 1445), islamic));
+    test('Um Al Qura', () => expect(monthNames(CalendarSystem.UmAlQura, 1445), islamic));
+    test('Persian', () => expect(monthNames(CalendarSystem.PersianSimple, 1403), persian));
+
+    test('the genitive beside a day', () {
+      var date = LocalDate(1740, 1, 2, CalendarSystem.Coptic);
+      expect(format(date, 'MMMM uuuu', fiFI), 'thoutkuu 1740');
+      expect(format(date, 'd MMMM uuuu', fiFI), '2 thoutkuuta 1740');
+    });
+
+    test('abbreviated',
+        () => expect(format(LocalDate(1445, 9, 1, CalendarSystem.UmAlQura), 'd MMM uuuu', enAU), '1 Ram. 1445'));
+  });
+
   group('every type with a calendar', () {
     var date = LocalDate(180, 18, 21, badi);
     var dateTime = date.At(LocalTime.Midnight);
@@ -100,7 +126,7 @@ void main() {
     });
   });
 
-  test('other calendars, and parsing, are as in NodaTime', () {
+  test('ISO, Julian, and parsing are as in NodaTime', () {
     expect(LocalDate(2024, 1, 2).toString(), 'Tuesday, 02 January 2024');
     expect(format(LocalDate(2024, 1, 2, CalendarSystem.Julian)), '2 January 2024');
     var hebrew = LocalDatePattern.CreateWithInvariantCulture('d MMMM uuuu').WithCalendar(civil);

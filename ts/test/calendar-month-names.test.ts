@@ -1,4 +1,4 @@
-// ICalendarCustomMonthNames: the Hebrew and Badíʿ calendars format with their own month names (NodaTime doesn't).
+// ICalendarCustomMonthNames: calendars format with their own month names (NodaTime's are Gregorian).
 
 import { describe, expect, it } from "vitest";
 import {
@@ -7,7 +7,10 @@ import {
 } from "../src/noda-js/index.ts";
 import { Badi } from "../src/noda-js/entries/calendars/badi.ts";
 import { HebrewCivil, HebrewScriptural } from "../src/noda-js/entries/calendars/hebrew.ts";
-import { enAU, enGB, enUS, frFR, heIL } from "../src/noda-js/Cultures/index.generated.ts";
+import { IslamicBcl } from "../src/noda-js/entries/calendars/islamic.ts";
+import { PersianSimple } from "../src/noda-js/entries/calendars/persian.ts";
+import { UmAlQura } from "../src/noda-js/entries/calendars/umalqura.ts";
+import { enAU, enGB, enUS, fiFI, frFR, heIL } from "../src/noda-js/Cultures/index.generated.ts";
 
 function format(date: LocalDate, pattern = "d MMMM uuuu", culture: NodaCultureInfo = NodaCultureInfo.InvariantCulture): string {
   return LocalDatePattern.Create(pattern, culture).Format(date);
@@ -69,6 +72,36 @@ describe("Badíʿ month names", () => {
   });
 });
 
+describe("other calendars' month names", () => {
+  const islamic = [
+    "Muharram", "Safar", "Rabiʻ I", "Rabiʻ II", "Jumada I", "Jumada II",
+    "Rajab", "Shaʻban", "Ramadan", "Shawwal", "Dhuʻl-Qiʻdah", "Dhuʻl-Hijjah",
+  ];
+
+  it.each<[string, CalendarSystem, number, string[]]>([
+    ["Coptic", CalendarSystem.Coptic, 1740, [
+      "Tout", "Baba", "Hator", "Kiahk", "Toba", "Amshir", "Baramhat", "Baramouda", "Bashans", "Paona", "Epep", "Mesra", "Nasie",
+    ]],
+    ["Islamic", IslamicBcl, 1445, islamic],
+    ["Um Al Qura", UmAlQura, 1445, islamic],
+    ["Persian", PersianSimple, 1403, [
+      "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand",
+    ]],
+  ])("%s", (_name, calendar, year, names) => {
+    expect(monthNames(calendar, year)).toEqual(names);
+  });
+
+  it("the genitive beside a day", () => {
+    const date = new LocalDate(1740, 1, 2, CalendarSystem.Coptic);
+    expect(format(date, "MMMM uuuu", fiFI)).toBe("thoutkuu 1740");
+    expect(format(date, "d MMMM uuuu", fiFI)).toBe("2 thoutkuuta 1740");
+  });
+
+  it("abbreviated", () => {
+    expect(format(new LocalDate(1445, 9, 1, UmAlQura), "d MMM uuuu", enAU)).toBe("1 Ram. 1445");
+  });
+});
+
 describe("every type with a calendar", () => {
   const date = new LocalDate(180, 18, 21, Badi);
   const dateTime = date.At(LocalTime.Midnight);
@@ -88,7 +121,7 @@ describe("every type with a calendar", () => {
   });
 });
 
-it("other calendars, and parsing, are as in NodaTime", () => {
+it("ISO, Julian, and parsing are as in NodaTime", () => {
   expect(new LocalDate(2024, 1, 2).toString()).toBe("Tuesday, 02 January 2024");
   expect(format(new LocalDate(2024, 1, 2, CalendarSystem.Julian))).toBe("2 January 2024");
   const hebrew = LocalDatePattern.CreateWithInvariantCulture("d MMMM uuuu").WithCalendar(HebrewCivil);

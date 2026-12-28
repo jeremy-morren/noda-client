@@ -261,7 +261,7 @@ final class BadiYearMonthDayCalculator extends YearMonthDayCalculator implements
 
   // noda_dart: ICalendarCustomMonthNames.
   @override
-  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated) =>
+  String GetMonthName(int year, int month, int? day, NodaFormatInfo formatInfo, bool abbreviated, bool genitive) =>
       month == Month18 && day != null && day > DaysInMonth ? AyyamiHaName : BadiMonthNames[month - 1];
 
   @override

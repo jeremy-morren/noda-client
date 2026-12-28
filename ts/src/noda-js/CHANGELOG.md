@@ -10,8 +10,8 @@ under Unreleased as they're merged; releasing turns it into the version's sectio
   `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `Offset` and `YearMonth`.
 
 ### Changed
-- Hebrew and Badíʿ dates format with their calendar's month names (`Tishri`, `Bahá`, `Ayyám-i-Há`) instead of Gregorian ones.
-  Numeric patterns and parsing are unchanged.
+- Coptic, Hebrew, Islamic, Um Al Qura, Persian and Badíʿ dates format with their calendar's month names (`Tout`,
+  `Tishri`, `Muharram`, `Farvardin`, `Bahá`) instead of Gregorian ones. Numeric patterns and parsing are unchanged.
 
 ### Removed
 - `noda-js/windows` (`WindowsIdDateTimeZoneProvider`, `GetCldrWindowsZones`), which NodaTime doesn't have. Map a

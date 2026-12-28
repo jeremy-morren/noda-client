@@ -6,10 +6,6 @@ namespace NodaJs.Tools.Data;
 /// <summary>The month names of the calendars that implement the ports' <c>ICalendarCustomMonthNames</c>; NodaTime has none.</summary>
 internal static class MonthNameExports
 {
-    // Indexes in .NET's names: 13 months in civil order.
-    private const int AdarI = 5;
-    private const int AdarII = 6;
-
     // No translations: transliterated, as in NodaTime's docs.
     private static readonly string[] BadiMonthNames =
     [
@@ -21,57 +17,69 @@ internal static class MonthNameExports
 
     public static void Run(GeneratedFiles output)
     {
-        Hebrew(output);
+        FromIcu(output, "Hebrew", "hebrew", " In ICU's order: Tishri to Shevat, Adar I, Adar, Nisan to Elul, Adar II.");
+        FromIcu(output, "Coptic", "coptic");
+        FromIcu(output, "Islamic", "islamic");
+        FromIcu(output, "Persian", "persian");
         Badi(output);
     }
 
-    /// <summary>Both lists: the leap year's 13 months in civil order, then the ordinary year's Adar.</summary>
-    private sealed record HebrewNames(IReadOnlyList<string> Long, IReadOnlyList<string> Short);
-
-    private static void Hebrew(GeneratedFiles output)
+    private static void FromIcu(GeneratedFiles output, string name, string icuCalendar, string remarks = "")
     {
         // The invariant culture first: the ports use it for cultures not listed.
         var sets = CultureExports.ListedCultures().Prepend("")
-            .Select(name => new { Name = name, Names = GetHebrewNames(CultureInfo.GetCultureInfo(name)) })
-            .GroupBy(c => string.Join('|', c.Names.Long.Concat(c.Names.Short)))
-            .Select(g => new { Cultures = g.Select(c => c.Name).ToList(), g.First().Names })
+            .Select(culture => new { Culture = culture, Names = MonthNames.FromIcu(CultureInfo.GetCultureInfo(culture), icuCalendar) })
+            .GroupBy(c => c.Names.Key)
+            .Select(g => new { Cultures = g.Select(c => c.Culture).ToArray(), g.First().Names })
             .ToList();
 
         foreach (var port in LangTarget.All)
         {
             var writer = port.NewWriter();
             string Strings(IEnumerable<string> values) => writer.List(values.Select(writer.Str));
-            writer.DocComment("The Hebrew calendar's month names by culture (\"\": invariant): the 13 months of a leap year in civil order, then an ordinary year's Adar.")
+            writer.DocComment($"The {name} calendar's month names by culture (\"\": invariant).{remarks}")
                 .OpenBlock(writer switch
                 {
-                    TypescriptWriter => "export const HebrewMonthNames: readonly { readonly Cultures: readonly string[]; readonly LongNames: readonly string[]; readonly ShortNames: readonly string[] }[] = [",
-                    DartWriter => "const List<({List<String> Cultures, List<String> LongNames, List<String> ShortNames})> HebrewMonthNames = [",
+                    TypescriptWriter => $"export const {name}MonthNames: readonly {{ readonly Cultures: readonly string[]; readonly LongNames: readonly string[]; readonly ShortNames: readonly string[]; readonly LongGenitiveNames?: readonly string[]; readonly ShortGenitiveNames?: readonly string[] }}[] = [",
+                    DartWriter => $"const List<({{List<String> Cultures, List<String> LongNames, List<String> ShortNames, List<String>? LongGenitiveNames, List<String>? ShortGenitiveNames}})> {name}MonthNames = [",
                     _ => writer.ThrowUnknown<string>(),
                 });
             foreach (var set in sets)
             {
+                var names = set.Names;
                 writer.OpenObjectLine("")
                     .Property("Cultures", Strings(set.Cultures))
-                    .Property("LongNames", Strings(set.Names.Long))
-                    .Property("ShortNames", Strings(set.Names.Short))
-                    .CloseObjectLine();
+                    .Property("LongNames", Strings(names.Long))
+                    .Property("ShortNames", Strings(names.Short));
+                Genitive("LongGenitiveNames", names.LongGenitive, names.Long);
+                Genitive("ShortGenitiveNames", names.ShortGenitive, names.Short);
+                writer.CloseObjectLine();
             }
             writer.CloseBlock("];");
-            output.Write(port.Source("Calendars/HebrewMonthNames"), "calendars", writer,
-                ["Source: ICU/CLDR via .NET (Unicode License; see NOTICE.txt)."]);
+            output.Write(port.Source($"Calendars/{name}MonthNames"), "calendars", writer,
+                ["Source: ICU/CLDR (Unicode License; see NOTICE.txt)."]);
+
+            // Only where they differ; a Dart record needs every field.
+            void Genitive(string property, string[] genitive, string[] others)
+            {
+                if (!genitive.SequenceEqual(others))
+                    writer.Property(property, Strings(genitive));
+                else if (writer is DartWriter)
+                    writer.Property(property, "null");
+            }
         }
     }
 
-    private static HebrewNames GetHebrewNames(CultureInfo culture)
+    private sealed record MonthNames(string[] Long, string[] Short, string[] LongGenitive, string[] ShortGenitive)
     {
-        var data = DotNetCalendarData.Hebrew(culture);
-        var (names, shortNames, leapNames) = (data.MonthNames, data.AbbreviatedMonthNames, data.LeapYearMonthNames);
-        // The short names are ICU's: Adar I, then the ordinary year's Adar. .NET has no short Adar II.
-        var shortLeapNames = shortNames.ToArray();
-        shortLeapNames[AdarII] = leapNames[AdarII];
-        return new HebrewNames(
-            [.. leapNames, names[AdarI]],
-            [.. shortLeapNames, shortNames[AdarII]]);
+        public string Key => string.Join('|', [.. Long, .. Short, .. LongGenitive, .. ShortGenitive]);
+
+        public static MonthNames FromIcu(CultureInfo culture, string calendar)
+        {
+            string[] Get(IcuCalendarData.MonthNames type) => IcuCalendarData.GetMonthNames(culture, calendar, type);
+            return new MonthNames(Get(IcuCalendarData.MonthNames.Long), Get(IcuCalendarData.MonthNames.Short),
+                Get(IcuCalendarData.MonthNames.LongGenitive), Get(IcuCalendarData.MonthNames.ShortGenitive));
+        }
     }
 
     private static void Badi(GeneratedFiles output)
