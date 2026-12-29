@@ -5,6 +5,8 @@ are documented in this file. The format is based on [Keep a Changelog](https://k
 under Unreleased as they're merged; releasing turns it into the version's section.
 
 ## [Unreleased]
+
+## [3.3.2] - 2026-12-29
 ### Added
 - `LessThan`, `LessThanOrEqualTo`, `GreaterThan` and `GreaterThanOrEqualTo` (C#'s `<`, `<=`, `>`, `>=`) on `AnnualDate`,
   `Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `Offset` and `YearMonth`.
@@ -33,5 +35,6 @@ under Unreleased as they're merged; releasing turns it into the version's sectio
 - On engines with WebAssembly, long.js gave `a / -1 = a` for exact values within 2³² of `long.MinValue`, so checked
   multiplication or division of such a value by -1 could throw an `OverflowException` or give the wrong value.
 
-[Unreleased]: https://github.com/jeremy-morren/noda-client/compare/v3.3.1...HEAD
+[Unreleased]: https://github.com/jeremy-morren/noda-client/compare/v3.3.2...HEAD
+[3.3.2]: https://github.com/jeremy-morren/noda-client/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/jeremy-morren/noda-client/releases/tag/v3.3.1
