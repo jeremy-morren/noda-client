@@ -4,18 +4,21 @@ There's no `DateTimeZoneProviders`. Import the provider you need.
 
 ```ts
 import { DateTimeZoneCache, Instant } from "noda-js";
-import { tzdb, tzdbSource } from "noda-js/tzdb/bundled";            // DateTimeZoneProviders.Tzdb
+import { tzdb } from "noda-js/tzdb/bundled";                        // DateTimeZoneProviders.Tzdb
 import { TzdbDateTimeZoneSource } from "noda-js/tzdb";
 import { CompileTzdb } from "noda-js/tzdb/compiler";
 import { SystemDateTimeZoneProvider, SystemDateTimeZoneSource } from "noda-js/system"; // DateTimeZoneProviders.Bcl
+import { WindowsIdDateTimeZoneProvider } from "noda-js/windows";
 
 // The bundled IANA tzdb.
 const sydney = tzdb.Get("Australia/Sydney");
 Instant.FromUtc(2024, 3, 31, 12, 0).InZone(sydney);
 tzdb.GetSystemDefault();                          // the host's zone, e.g. Australia/Sydney
 
-// A Windows ID (e.g. from .NET's BclDateTimeZone) as a tzdb zone.
-tzdb.Get(tzdbSource.WindowsMapping.PrimaryMapping.get("AUS Eastern Standard Time")!);
+// Windows IDs (written by .NET's BclDateTimeZone) as tzdb zones, on every platform.
+const windows = new WindowsIdDateTimeZoneProvider(tzdb);
+windows.Get("AUS Eastern Standard Time");         // Australia/Sydney
+windows.WindowsIdForTzdbId("Australia/Sydney");   // "AUS Eastern Standard Time"
 
 // Newer tzdb data: an NZD file, or IANA tzdata compiled at run time.
 const fromNzd = new DateTimeZoneCache(TzdbDateTimeZoneSource.FromBytes(nzdBytes));

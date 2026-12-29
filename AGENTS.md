@@ -53,6 +53,13 @@ NodaTime's `BclDateTimeZoneSource` semantics in both ports (reference: `ts/docs/
   anything else → UTC.
 - Tests compare with NodaTime on .NET on the same machine; CI runs them in many configured zones.
 
+## Divergences from NodaTime
+
+Deliberate: don't remove them for not being in NodaTime.
+
+- **`WindowsIdDateTimeZoneProvider`** (`noda-js/windows`, `package:noda_dart/windows.dart`) is the replacement for
+  `BclDateTimeZone`: on every platform, it reads the Windows IDs .NET's `BclDateTimeZone` writes, as tzdb zones (by CLDR).
+
 ## Commands
 
 ```sh

@@ -39,6 +39,9 @@
       "noda-js/calendars/coptic": [
         "../src/noda-js/entries/calendars/coptic.ts"
       ],
+      "noda-js/windows": [
+        "../src/noda-js/entries/windows.ts"
+      ],
       "noda-js/linq": [
         "../src/noda-js/entries/linq.ts"
       ]

@@ -9,10 +9,6 @@ under Unreleased as they're merged; releasing turns it into the version's sectio
 - Coptic, Hebrew, Islamic, Um Al Qura, Persian and Badíʿ dates format with their calendar's month names (`Tout`,
   `Tishri`, `Muharram`, `Farvardin`, `Bahá`) instead of Gregorian ones. Numeric patterns and parsing are unchanged.
 
-### Removed
-- `package:noda_dart/windows.dart` (`WindowsIdDateTimeZoneProvider`, `GetCldrWindowsZones`), which NodaTime doesn't
-  have. Map a Windows ID with `tzdbSource.WindowsMapping.PrimaryMapping`.
-
 ## [3.3.1] - 2026-11-10
 ### Added
 - The first release of noda_dart: a line-for-line Dart port of NodaTime (main), feature-compatible with noda-js, for
