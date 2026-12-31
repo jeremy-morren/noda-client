@@ -54,7 +54,7 @@
     "@types/istanbul-reports": "3.0.4",
     "@types/node": "^26.6.6",
     "@vitest/browser": "5.1.0",
-    "@vitest/browser-playwright": "5.1.0",
+    "@vitest/browser-playwright": "5.1.2",
     "@vitest/browser-webdriverio": "5.0.0",
     "@vitest/coverage-v8": "5.1.0",
     "esbuild": "^0.28.2",
